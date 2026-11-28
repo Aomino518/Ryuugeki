@@ -163,6 +163,7 @@
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
     </ClCompile>
     <ClCompile Include="Game\Effects\JetEngineParticle.cpp" />
+    <ClCompile Include="Game\GroundScrollSystem.cpp" />
     <ClCompile Include="SeekerEngine\Input\GamepadInput.cpp" />
     <ClCompile Include="Game\Objects\Boss.cpp" />
     <ClCompile Include="Game\Objects\Enemy\EnemyBullet.cpp" />
@@ -351,6 +352,7 @@
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
     </ClInclude>
     <ClInclude Include="Game\Effects\JetEngineParticle.h" />
+    <ClInclude Include="Game\GroundScrollSystem.h" />
     <ClInclude Include="SeekerEngine\Input\GamepadInput.h" />
     <ClInclude Include="Game\Objects\Boss.h" />
     <ClInclude Include="Game\Objects\Enemy\EnemyBullet.h" />

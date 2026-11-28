@@ -261,6 +261,7 @@
     <ClCompile Include="SeekerEngine\Input\GamepadInput.cpp" />
     <ClCompile Include="Game\Effects\JetEngineParticle.cpp" />
     <ClCompile Include="externals\imgui\ImGuizmo.cpp" />
+    <ClCompile Include="Game\GroundScrollSystem.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="SeekerEngine\2D\AccelerationField2D.h">
@@ -517,6 +518,7 @@
     <ClInclude Include="SeekerEngine\Input\GamepadInput.h" />
     <ClInclude Include="Game\Effects\JetEngineParticle.h" />
     <ClInclude Include="externals\imgui\ImGuizmo.h" />
+    <ClInclude Include="Game\GroundScrollSystem.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include="resources\hlsl\DebugShape3D.hlsli">

@@ -134,6 +134,7 @@ void PlayScene::Update()
 	EmitterManager::GetInstance()->Update();
 	ParticleManager::GetInstance()->Update(CameraManager::GetInstance());
 
+	scrollSystem_.Update();
 	UpdateTerrain();
 
 	// スプライトの更新処理
@@ -154,6 +155,7 @@ void PlayScene::EditorUpdate()
 	enemyMgr_->UpdateVisuals();
 
 	player_->UpdateVisuals();
+	scrollSystem_.Update();
 
 	// UIの編集内容を反映
 	sprUiPlayOperate_->Update();
@@ -170,6 +172,7 @@ void PlayScene::Draw()
 	// Model
 	modelSkydome_->Draw();
 	modelCity_->Draw();
+	scrollSystem_.Draw();
 	player_->Draw();
 	enemyMgr_->Draw();
 	for (auto& jetParticle : jetParticles_) {
@@ -397,6 +400,8 @@ void PlayScene::InitClass()
 	enemyMgr_->Init(player_);
 
 	reticle_.Init();
+
+	scrollSystem_.Init();
 
 	fade_.Init();
 	fade_.Start(Fade::Status::FadeIn, 1.0f);

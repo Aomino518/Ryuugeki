@@ -12,6 +12,7 @@
 #include "GamepadInput.h"
 #include "Effects/JetEngineParticle.h"
 #include <array>
+#include "GroundScrollSystem.h"
 
 class PlayScene : public BaseScene
 {
@@ -83,6 +84,7 @@ private:
 	std::shared_ptr<Player> player_;
 	std::unique_ptr<EnemyManager> enemyMgr_;
 	Reticle reticle_;
+	GroundScrollSystem scrollSystem_;
 
 	bool isController_ = false;
 

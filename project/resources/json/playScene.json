@@ -134,14 +134,14 @@
                     "z": 0.0
                 },
                 "scale": {
-                    "x": 1.0,
-                    "y": 1.0,
-                    "z": 1.0
+                    "x": 2.0,
+                    "y": 2.0,
+                    "z": 2.0
                 },
                 "translate": {
                     "x": 0.0,
-                    "y": -20.0,
-                    "z": 0.0
+                    "y": -16.0,
+                    "z": 200.0
                 }
             }
         },
@@ -170,7 +170,7 @@
                 },
                 "translate": {
                     "x": 0.0,
-                    "y": -22.0,
+                    "y": -18.0,
                     "z": 0.0
                 }
             }
@@ -200,8 +200,218 @@
                 },
                 "translate": {
                     "x": 0.0,
-                    "y": -22.0,
+                    "y": -18.0,
                     "z": 2000.0
+                }
+            }
+        },
+        "ground_highway0": {
+            "blendMode": 1,
+            "material": {
+                "color": {
+                    "w": 1.0,
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1.0
+                },
+                "enableLighting": true,
+                "specularStrength": 0.05000000074505806
+            },
+            "transform": {
+                "rotate": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                },
+                "scale": {
+                    "x": 2.0,
+                    "y": 1.0,
+                    "z": 1.0
+                },
+                "translate": {
+                    "x": 0.0,
+                    "y": -17.0,
+                    "z": 1000.0
+                }
+            }
+        },
+        "ground_highway1": {
+            "blendMode": 1,
+            "material": {
+                "color": {
+                    "w": 1.0,
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1.0
+                },
+                "enableLighting": true,
+                "specularStrength": 0.05000000074505806
+            },
+            "transform": {
+                "rotate": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                },
+                "scale": {
+                    "x": 2.0,
+                    "y": 1.0,
+                    "z": 1.0
+                },
+                "translate": {
+                    "x": 0.0,
+                    "y": -17.0,
+                    "z": 1400.0
+                }
+            }
+        },
+        "ground_highway2": {
+            "blendMode": 1,
+            "material": {
+                "color": {
+                    "w": 1.0,
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1.0
+                },
+                "enableLighting": true,
+                "specularStrength": 0.05000000074505806
+            },
+            "transform": {
+                "rotate": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                },
+                "scale": {
+                    "x": 2.0,
+                    "y": 1.0,
+                    "z": 1.0
+                },
+                "translate": {
+                    "x": 0.0,
+                    "y": -17.0,
+                    "z": 1800.0
+                }
+            }
+        },
+        "ground_highway3": {
+            "blendMode": 1,
+            "material": {
+                "color": {
+                    "w": 1.0,
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1.0
+                },
+                "enableLighting": true,
+                "specularStrength": 0.05000000074505806
+            },
+            "transform": {
+                "rotate": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                },
+                "scale": {
+                    "x": 2.0,
+                    "y": 1.0,
+                    "z": 1.0
+                },
+                "translate": {
+                    "x": 0.0,
+                    "y": -17.0,
+                    "z": 2200.0
+                }
+            }
+        },
+        "ground_highway4": {
+            "blendMode": 1,
+            "material": {
+                "color": {
+                    "w": 1.0,
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1.0
+                },
+                "enableLighting": true,
+                "specularStrength": 0.05000000074505806
+            },
+            "transform": {
+                "rotate": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                },
+                "scale": {
+                    "x": 2.0,
+                    "y": 1.0,
+                    "z": 1.0
+                },
+                "translate": {
+                    "x": 0.0,
+                    "y": -17.0,
+                    "z": 2600.0
+                }
+            }
+        },
+        "highway0": {
+            "blendMode": 1,
+            "material": {
+                "color": {
+                    "w": 1.0,
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1.0
+                },
+                "enableLighting": true,
+                "specularStrength": 0.05000000074505806
+            },
+            "transform": {
+                "rotate": {
+                    "x": 0.0,
+                    "y": 2.109999895095825,
+                    "z": 0.0
+                },
+                "scale": {
+                    "x": 2.0,
+                    "y": 2.0,
+                    "z": 2.0
+                },
+                "translate": {
+                    "x": -273.89013671875,
+                    "y": -16.0,
+                    "z": 1336.92822265625
+                }
+            }
+        },
+        "highway1": {
+            "blendMode": 1,
+            "material": {
+                "color": {
+                    "w": 1.0,
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1.0
+                },
+                "enableLighting": true,
+                "specularStrength": 0.05000000074505806
+            },
+            "transform": {
+                "rotate": {
+                    "x": 0.0,
+                    "y": 1.7100000381469727,
+                    "z": 0.0
+                },
+                "scale": {
+                    "x": 2.0,
+                    "y": 2.0,
+                    "z": 2.0
+                },
+                "translate": {
+                    "x": -316.56427001953125,
+                    "y": -16.0,
+                    "z": 2431.494873046875
                 }
             }
         },

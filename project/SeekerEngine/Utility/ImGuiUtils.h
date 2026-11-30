@@ -14,5 +14,6 @@ namespace ImGuiUtils
 	bool DrawVector3(const char* label, Vector3& value);
 	bool DrawEditParticleConfig(ParticleConfig& config);
 	bool DrawEditParticleConfig2D(ParticleConfig& config);
+	void DrawTranslate3D(Vector3& position);
 };
 

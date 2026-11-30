@@ -30,7 +30,6 @@ void PlayScene::Init()
 	startCamera->Update();
 	Entity3DCommon::GetInstance()->SetDefaultCamera(startCamera);
 
-
 	phase_ = ScenePhase::FADEIN;
 	fade_.Start(Fade::Status::FadeIn, 1.0f);
 	player_->SetInputStrategy(&keyboardInput_, false);
@@ -134,6 +133,8 @@ void PlayScene::Update()
 	EmitterManager::GetInstance()->Update();
 	ParticleManager::GetInstance()->Update(CameraManager::GetInstance());
 
+	scrollSystem_.Update(playerPos.z);
+	buildings_.Update();
 	UpdateTerrain();
 
 	// スプライトの更新処理
@@ -154,6 +155,8 @@ void PlayScene::EditorUpdate()
 	enemyMgr_->UpdateVisuals();
 
 	player_->UpdateVisuals();
+	scrollSystem_.UpdateVisuals();
+	buildings_.UpdateVisuals();
 
 	// UIの編集内容を反映
 	sprUiPlayOperate_->Update();
@@ -170,6 +173,8 @@ void PlayScene::Draw()
 	// Model
 	modelSkydome_->Draw();
 	modelCity_->Draw();
+	scrollSystem_.Draw();
+	buildings_.Draw();
 	player_->Draw();
 	enemyMgr_->Draw();
 	for (auto& jetParticle : jetParticles_) {
@@ -218,6 +223,7 @@ void PlayScene::DrawImGui()
 	reticle_.DrawImGui(player_->GetPosition());
 	enemyMgr_->DrawImGui();
 	player_->DrawImGui();
+	scrollSystem_.DrawImGui();
 #endif
 }
 
@@ -397,6 +403,9 @@ void PlayScene::InitClass()
 	enemyMgr_->Init(player_);
 
 	reticle_.Init();
+
+	scrollSystem_.Init();
+	buildings_.Init();
 
 	fade_.Init();
 	fade_.Start(Fade::Status::FadeIn, 1.0f);

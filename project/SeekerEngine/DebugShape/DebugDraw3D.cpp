@@ -373,10 +373,10 @@ void DebugDraw3D::DrawAABBSolid(const Vector3& position, const AABB& aabb, const
 void DebugDraw3D::CreateGraphicPipeline(DxcCompiler dxcCompiler) {
 	depthStencilDesc_ = {};
 	// DepthStencilStateの設定
-	depthStencilDesc_.DepthEnable = false;
+	depthStencilDesc_.DepthEnable = true;
 	// 書き込みします
 	depthStencilDesc_.DepthWriteMask = D3D12_DEPTH_WRITE_MASK_ZERO;
-	depthStencilDesc_.DepthFunc = D3D12_COMPARISON_FUNC_ALWAYS;
+	depthStencilDesc_.DepthFunc = D3D12_COMPARISON_FUNC_LESS_EQUAL;
 	D3D12_INPUT_LAYOUT_DESC inputLayoutDescDebug3D{};
 	InputLayout inputLayout;
 	inputLayoutDescDebug3D = inputLayout.CreateInputLayoutDebug3D();

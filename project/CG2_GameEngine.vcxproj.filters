@@ -521,6 +521,8 @@
     <ClInclude Include="externals\imgui\ImGuizmo.h" />
     <ClInclude Include="Game\System\GroundScrollSystem.h" />
     <ClInclude Include="Game\Buildings.h" />
+    <ClInclude Include="SeekerEngine\Collision\CollisionLayer.h" />
+    <ClInclude Include="SeekerEngine\Collision\Collider.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include="resources\hlsl\DebugShape3D.hlsli">

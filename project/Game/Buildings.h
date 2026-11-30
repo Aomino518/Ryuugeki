@@ -16,5 +16,6 @@ public:
 private:
 	std::unique_ptr<Entity3D> ground_highways_[5];
 	std::unique_ptr<Entity3D> highways_[2];
+	std::unique_ptr<Entity3D> buildings_[25];
 };
 

@@ -6,6 +6,7 @@ void Buildings::Init()
 {
 	ModelManager::GetInstance()->LoadModel("ground_highway.obj");
 	ModelManager::GetInstance()->LoadModel("highway.obj");
+	ModelManager::GetInstance()->LoadModel("building.obj");
 	int index = 0;
 	for (auto& ground_highway : ground_highways_) {
 		ground_highway = std::make_unique<Entity3D>();
@@ -20,6 +21,14 @@ void Buildings::Init()
 		highway->Init();
 		highway->SetModel("highway");
 		Editor::GetInstance()->RegisterModel("highway" + std::to_string(index++), highway.get());
+	}
+
+	index = 0;
+	for (auto& building : buildings_) {
+		building = std::make_unique<Entity3D>();
+		building->Init();
+		building->SetModel("building");
+		Editor::GetInstance()->RegisterModel("building" + std::to_string(index++), building.get());
 	}
 }
 
@@ -36,6 +45,10 @@ void Buildings::Draw()
 
 	for (auto& highway : highways_) {
 		highway->Draw();
+	}
+
+	for (auto& building : buildings_) {
+		building->Draw();
 	}
 }
 
@@ -55,5 +68,13 @@ void Buildings::UpdateVisuals()
 			highway->SetCamera(camera);
 		}
 		highway->Update();
+	}
+
+	for (auto& building : buildings_) {
+		if (!CameraManager::GetInstance()->GetIsDebug()) {
+			auto* camera = CameraManager::GetInstance()->GetActiveCamera();
+			building->SetCamera(camera);
+		}
+		building->Update();
 	}
 }

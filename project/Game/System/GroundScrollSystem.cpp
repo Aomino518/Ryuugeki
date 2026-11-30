@@ -50,6 +50,7 @@ void GroundScrollSystem::UpdateVisuals()
 	}
 }
 
+// デバッグ表示
 void GroundScrollSystem::DrawImGui()
 {
 #ifdef USE_IMGUI

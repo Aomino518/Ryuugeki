@@ -115,6 +115,756 @@
                 }
             }
         },
+        "building0": {
+            "blendMode": 1,
+            "material": {
+                "color": {
+                    "w": 1.0,
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1.0
+                },
+                "enableLighting": true,
+                "specularStrength": 0.05000000074505806
+            },
+            "transform": {
+                "rotate": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                },
+                "scale": {
+                    "x": 20.0,
+                    "y": 50.0,
+                    "z": 20.0
+                },
+                "translate": {
+                    "x": 59.171478271484375,
+                    "y": 28.410242080688477,
+                    "z": 1048.6627197265625
+                }
+            }
+        },
+        "building1": {
+            "blendMode": 1,
+            "material": {
+                "color": {
+                    "w": 1.0,
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1.0
+                },
+                "enableLighting": true,
+                "specularStrength": 0.05000000074505806
+            },
+            "transform": {
+                "rotate": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                },
+                "scale": {
+                    "x": 40.0,
+                    "y": 40.0,
+                    "z": 30.0
+                },
+                "translate": {
+                    "x": -72.83793640136719,
+                    "y": -6.393348693847656,
+                    "z": 1048.2603759765625
+                }
+            }
+        },
+        "building10": {
+            "blendMode": 1,
+            "material": {
+                "color": {
+                    "w": 1.0,
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1.0
+                },
+                "enableLighting": true,
+                "specularStrength": 0.05000000074505806
+            },
+            "transform": {
+                "rotate": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                },
+                "scale": {
+                    "x": 20.0,
+                    "y": 60.0,
+                    "z": 20.0
+                },
+                "translate": {
+                    "x": -63.85837173461914,
+                    "y": 40.20112228393555,
+                    "z": 1281.9886474609375
+                }
+            }
+        },
+        "building11": {
+            "blendMode": 1,
+            "material": {
+                "color": {
+                    "w": 1.0,
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1.0
+                },
+                "enableLighting": true,
+                "specularStrength": 0.05000000074505806
+            },
+            "transform": {
+                "rotate": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                },
+                "scale": {
+                    "x": 20.0,
+                    "y": 20.0,
+                    "z": 40.0
+                },
+                "translate": {
+                    "x": -62.33921813964844,
+                    "y": 0.0,
+                    "z": 1387.65380859375
+                }
+            }
+        },
+        "building12": {
+            "blendMode": 1,
+            "material": {
+                "color": {
+                    "w": 1.0,
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1.0
+                },
+                "enableLighting": true,
+                "specularStrength": 0.05000000074505806
+            },
+            "transform": {
+                "rotate": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                },
+                "scale": {
+                    "x": 30.0,
+                    "y": 50.0,
+                    "z": 30.0
+                },
+                "translate": {
+                    "x": 67.67819213867188,
+                    "y": 27.23838233947754,
+                    "z": 1364.412353515625
+                }
+            }
+        },
+        "building13": {
+            "blendMode": 1,
+            "material": {
+                "color": {
+                    "w": 1.0,
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1.0
+                },
+                "enableLighting": true,
+                "specularStrength": 0.05000000074505806
+            },
+            "transform": {
+                "rotate": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                },
+                "scale": {
+                    "x": 50.0,
+                    "y": 30.0,
+                    "z": 30.0
+                },
+                "translate": {
+                    "x": 84.03472900390625,
+                    "y": 9.820423126220703,
+                    "z": 1465.806884765625
+                }
+            }
+        },
+        "building14": {
+            "blendMode": 1,
+            "material": {
+                "color": {
+                    "w": 1.0,
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1.0
+                },
+                "enableLighting": true,
+                "specularStrength": 0.05000000074505806
+            },
+            "transform": {
+                "rotate": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                },
+                "scale": {
+                    "x": 20.0,
+                    "y": 10.0,
+                    "z": 100.0
+                },
+                "translate": {
+                    "x": 50.0,
+                    "y": -10.0,
+                    "z": 1900.0
+                }
+            }
+        },
+        "building15": {
+            "blendMode": 1,
+            "material": {
+                "color": {
+                    "w": 1.0,
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1.0
+                },
+                "enableLighting": true,
+                "specularStrength": 0.05000000074505806
+            },
+            "transform": {
+                "rotate": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                },
+                "scale": {
+                    "x": 20.0,
+                    "y": 10.0,
+                    "z": 100.0
+                },
+                "translate": {
+                    "x": -50.0,
+                    "y": -10.0,
+                    "z": 1900.0
+                }
+            }
+        },
+        "building16": {
+            "blendMode": 1,
+            "material": {
+                "color": {
+                    "w": 1.0,
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1.0
+                },
+                "enableLighting": true,
+                "specularStrength": 0.05000000074505806
+            },
+            "transform": {
+                "rotate": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                },
+                "scale": {
+                    "x": 20.0,
+                    "y": 30.0,
+                    "z": 100.0
+                },
+                "translate": {
+                    "x": 92.98387145996094,
+                    "y": 10.143455505371094,
+                    "z": 1899.063720703125
+                }
+            }
+        },
+        "building17": {
+            "blendMode": 1,
+            "material": {
+                "color": {
+                    "w": 1.0,
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1.0
+                },
+                "enableLighting": true,
+                "specularStrength": 0.05000000074505806
+            },
+            "transform": {
+                "rotate": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                },
+                "scale": {
+                    "x": 20.0,
+                    "y": 30.0,
+                    "z": 100.0
+                },
+                "translate": {
+                    "x": -93.7347412109375,
+                    "y": 0.0,
+                    "z": 1900.0
+                }
+            }
+        },
+        "building18": {
+            "blendMode": 1,
+            "material": {
+                "color": {
+                    "w": 1.0,
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1.0
+                },
+                "enableLighting": true,
+                "specularStrength": 0.05000000074505806
+            },
+            "transform": {
+                "rotate": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                },
+                "scale": {
+                    "x": 200.0,
+                    "y": 5.0,
+                    "z": 5.0
+                },
+                "translate": {
+                    "x": 0.0,
+                    "y": -16.693805694580078,
+                    "z": 3003.015625
+                }
+            }
+        },
+        "building19": {
+            "blendMode": 1,
+            "material": {
+                "color": {
+                    "w": 1.0,
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1.0
+                },
+                "enableLighting": true,
+                "specularStrength": 0.05000000074505806
+            },
+            "transform": {
+                "rotate": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                },
+                "scale": {
+                    "x": 200.0,
+                    "y": 6.0,
+                    "z": 5.0
+                },
+                "translate": {
+                    "x": 0.0,
+                    "y": -10.397004127502441,
+                    "z": 3013.546875
+                }
+            }
+        },
+        "building2": {
+            "blendMode": 1,
+            "material": {
+                "color": {
+                    "w": 1.0,
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1.0
+                },
+                "enableLighting": true,
+                "specularStrength": 0.05000000074505806
+            },
+            "transform": {
+                "rotate": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                },
+                "scale": {
+                    "x": 20.0,
+                    "y": 50.0,
+                    "z": 20.0
+                },
+                "translate": {
+                    "x": -57.667930603027344,
+                    "y": 22.903335571289063,
+                    "z": 1118.3323974609375
+                }
+            }
+        },
+        "building20": {
+            "blendMode": 1,
+            "material": {
+                "color": {
+                    "w": 1.0,
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1.0
+                },
+                "enableLighting": true,
+                "specularStrength": 0.05000000074505806
+            },
+            "transform": {
+                "rotate": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                },
+                "scale": {
+                    "x": 20.0,
+                    "y": 70.0,
+                    "z": 20.0
+                },
+                "translate": {
+                    "x": 62.31922912597656,
+                    "y": 46.43885803222656,
+                    "z": 2102.489013671875
+                }
+            }
+        },
+        "building21": {
+            "blendMode": 1,
+            "material": {
+                "color": {
+                    "w": 1.0,
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1.0
+                },
+                "enableLighting": true,
+                "specularStrength": 0.05000000074505806
+            },
+            "transform": {
+                "rotate": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                },
+                "scale": {
+                    "x": 30.0,
+                    "y": 30.0,
+                    "z": 50.0
+                },
+                "translate": {
+                    "x": -71.94081115722656,
+                    "y": 10.476399421691895,
+                    "z": 2233.697021484375
+                }
+            }
+        },
+        "building22": {
+            "blendMode": 1,
+            "material": {
+                "color": {
+                    "w": 1.0,
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1.0
+                },
+                "enableLighting": true,
+                "specularStrength": 0.05000000074505806
+            },
+            "transform": {
+                "rotate": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                },
+                "scale": {
+                    "x": 20.0,
+                    "y": 10.0,
+                    "z": 100.0
+                },
+                "translate": {
+                    "x": 49.04173278808594,
+                    "y": -13.0,
+                    "z": 2700.0
+                }
+            }
+        },
+        "building23": {
+            "blendMode": 1,
+            "material": {
+                "color": {
+                    "w": 1.0,
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1.0
+                },
+                "enableLighting": true,
+                "specularStrength": 0.05000000074505806
+            },
+            "transform": {
+                "rotate": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                },
+                "scale": {
+                    "x": 20.0,
+                    "y": 10.0,
+                    "z": 100.0
+                },
+                "translate": {
+                    "x": -49.205902099609375,
+                    "y": -13.0,
+                    "z": 2700.0
+                }
+            }
+        },
+        "building24": {
+            "blendMode": 1,
+            "material": {
+                "color": {
+                    "w": 1.0,
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1.0
+                },
+                "enableLighting": true,
+                "specularStrength": 0.05000000074505806
+            },
+            "transform": {
+                "rotate": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                },
+                "scale": {
+                    "x": 40.0,
+                    "y": 20.0,
+                    "z": 30.0
+                },
+                "translate": {
+                    "x": 88.13574981689453,
+                    "y": -0.5561580657958984,
+                    "z": 2194.822021484375
+                }
+            }
+        },
+        "building3": {
+            "blendMode": 1,
+            "material": {
+                "color": {
+                    "w": 1.0,
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1.0
+                },
+                "enableLighting": true,
+                "specularStrength": 0.05000000074505806
+            },
+            "transform": {
+                "rotate": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                },
+                "scale": {
+                    "x": 30.0,
+                    "y": 100.0,
+                    "z": 30.0
+                },
+                "translate": {
+                    "x": 63.4912109375,
+                    "y": 75.07672119140625,
+                    "z": 1638.3135986328125
+                }
+            }
+        },
+        "building4": {
+            "blendMode": 1,
+            "material": {
+                "color": {
+                    "w": 1.0,
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1.0
+                },
+                "enableLighting": true,
+                "specularStrength": 0.05000000074505806
+            },
+            "transform": {
+                "rotate": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                },
+                "scale": {
+                    "x": 30.0,
+                    "y": 100.0,
+                    "z": 30.0
+                },
+                "translate": {
+                    "x": -65.29361724853516,
+                    "y": 76.56641387939453,
+                    "z": 1636.4559326171875
+                }
+            }
+        },
+        "building5": {
+            "blendMode": 1,
+            "material": {
+                "color": {
+                    "w": 1.0,
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1.0
+                },
+                "enableLighting": true,
+                "specularStrength": 0.05000000074505806
+            },
+            "transform": {
+                "rotate": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                },
+                "scale": {
+                    "x": 60.0,
+                    "y": 2.0,
+                    "z": 5.0
+                },
+                "translate": {
+                    "x": 0.0,
+                    "y": -4.0,
+                    "z": 1640.3665771484375
+                }
+            }
+        },
+        "building6": {
+            "blendMode": 1,
+            "material": {
+                "color": {
+                    "w": 1.0,
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1.0
+                },
+                "enableLighting": true,
+                "specularStrength": 0.05000000074505806
+            },
+            "transform": {
+                "rotate": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                },
+                "scale": {
+                    "x": 20.0,
+                    "y": 30.0,
+                    "z": 40.0
+                },
+                "translate": {
+                    "x": 56.65121078491211,
+                    "y": 4.856658935546875,
+                    "z": 1246.449462890625
+                }
+            }
+        },
+        "building7": {
+            "blendMode": 1,
+            "material": {
+                "color": {
+                    "w": 1.0,
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1.0
+                },
+                "enableLighting": true,
+                "specularStrength": 0.05000000074505806
+            },
+            "transform": {
+                "rotate": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                },
+                "scale": {
+                    "x": 30.0,
+                    "y": 40.0,
+                    "z": 30.0
+                },
+                "translate": {
+                    "x": -68.91291809082031,
+                    "y": 20.68222427368164,
+                    "z": 1499.1959228515625
+                }
+            }
+        },
+        "building8": {
+            "blendMode": 1,
+            "material": {
+                "color": {
+                    "w": 1.0,
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1.0
+                },
+                "enableLighting": true,
+                "specularStrength": 0.05000000074505806
+            },
+            "transform": {
+                "rotate": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                },
+                "scale": {
+                    "x": 20.0,
+                    "y": 50.0,
+                    "z": 20.0
+                },
+                "translate": {
+                    "x": 85.59294128417969,
+                    "y": 31.24354362487793,
+                    "z": 2493.689453125
+                }
+            }
+        },
+        "building9": {
+            "blendMode": 1,
+            "material": {
+                "color": {
+                    "w": 1.0,
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1.0
+                },
+                "enableLighting": true,
+                "specularStrength": 0.05000000074505806
+            },
+            "transform": {
+                "rotate": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "z": 0.0
+                },
+                "scale": {
+                    "x": 20.0,
+                    "y": 50.0,
+                    "z": 20.0
+                },
+                "translate": {
+                    "x": -85.11865234375,
+                    "y": 29.275588989257813,
+                    "z": 2491.064697265625
+                }
+            }
+        },
         "city": {
             "blendMode": 1,
             "material": {

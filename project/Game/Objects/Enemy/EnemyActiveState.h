@@ -10,5 +10,5 @@ public:
 
 private:
     float elapsed_ = 0.0f;
-    static constexpr float kDuration = 3.0f;
+    static constexpr float kDuration = 1.5f;
 };

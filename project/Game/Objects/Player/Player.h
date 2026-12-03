@@ -104,7 +104,7 @@ private:
 	// メンバ変数
 	// 速度
 	Vector2 velocity_ = { 0.0f, 0.0f };
-	float speed_ = 0.2f;
+	float speed_ = 1.0f;
 	// 加速度
 	float acceleration = 0.05f;
 	float deceleration = 0.05f;

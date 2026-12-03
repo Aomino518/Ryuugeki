@@ -36,7 +36,7 @@ private:
 
 	// メンバ変数
 	bool isShot_ = false;
-	float speed_ = 0.5f;
+	float speed_ = 1.0f;
 	Sphere sphere_;
 
 	bool debugIsHit_ = false;

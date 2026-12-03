@@ -1,4 +1,5 @@
 #include "DebugCamera.h"
+#include "Input.h"
 
 void DebugCamera::Initialize()
 {
@@ -34,55 +35,20 @@ void DebugCamera::Update()
 	}
 
 	preMousePos_ = mousePos;
-	Vector3 move = { 0, 0, 0 };
+	move_ = { 0, 0, 0 };
 
-	if (GetAsyncKeyState('W') & 0x8000) {
-		const float speed = 1.0f;
-
-		move = { 0, 0, speed };
-		move = TransformNormal(move, matRot_);
-		translate_ = translate_ + move;
+	if (Input::GetInstance()->IsPress(DIK_LSHIFT)) {
+		speed_ = 10.0f;
+	} else {
+		speed_ = 1.0f;
 	}
 
-	if (GetAsyncKeyState('S') & 0x8000) {
-		const float speed = 1.0f;
-
-		move = { 0, 0, -speed };
-		move = TransformNormal(move, matRot_);
-		translate_ = translate_ + move;
-	}
-
-	if (GetAsyncKeyState('D') & 0x8000) {
-		const float speed = 1.0f;
-
-		move = { speed, 0, 0 };
-		move = TransformNormal(move, matRot_);
-		translate_ = translate_ + move;
-	}
-
-	if (GetAsyncKeyState('A') & 0x8000) {
-		const float speed = 1.0f;
-
-		move = { -speed, 0, 0 };
-		move = TransformNormal(move, matRot_);
-		translate_ = translate_ + move;
-	}
-
-	if (GetAsyncKeyState('E') & 0x8000) {
-		const float speed = 1.0f;
-
-		move = { 0, speed, 0 };
-		move = TransformNormal(move, matRot_);
-		translate_ = translate_ + move;
-	}
-
-	if (GetAsyncKeyState('Q') & 0x8000) {
-		const float speed = 1.0f;
-
-		move = { 0, -speed, 0 };
-		move = TransformNormal(move, matRot_);
-		translate_ = translate_ + move;
-	}
+	MoveInput(Input::GetInstance()->IsPress(DIK_W), Vector3{ 0.0f, 0.0f, speed_ });
+	MoveInput(Input::GetInstance()->IsPress(DIK_S), Vector3{ 0.0f, 0.0f, -speed_ });
+	MoveInput(Input::GetInstance()->IsPress(DIK_D), Vector3{ speed_, 0.0f, 0.0f });
+	MoveInput(Input::GetInstance()->IsPress(DIK_A), Vector3{ -speed_, 0.0f, 0.0f });
+	MoveInput(Input::GetInstance()->IsPress(DIK_E), Vector3{ 0.0f, speed_, 0.0f });
+	MoveInput(Input::GetInstance()->IsPress(DIK_Q), Vector3{ 0.0f, -speed_, 1.0f });
 
 	// 移動行列
 	Matrix4x4 matTrans = MakeTranslateMatrix(translate_);
@@ -104,4 +70,13 @@ Matrix4x4 DebugCamera::GetBillboardMatrix() {
 	invView.m[3][2] = 0.0f;
 
 	return invView;
+}
+
+void DebugCamera::MoveInput(bool input, Vector3 speed)
+{
+	if (input) {
+		move_ = speed;
+		move_ = TransformNormal(move_, matRot_);
+		translate_ = translate_ + move_;
+	}
 }

@@ -19,8 +19,10 @@
 #include "Editor.h"
 #include "Vector3.h"
 #include <nlohmann/json.hpp>
-#include "ImGuizmo.h"
 #include "Entity3D.h"
+#ifdef USE_IMGUI
+#include "ImGuizmo.h"
+#endif
 #include "Sprite.h"
 
 ImGuiManager* ImGuiManager::GetInstance() {

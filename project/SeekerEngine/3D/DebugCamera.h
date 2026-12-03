@@ -29,6 +29,8 @@ public:
 	void SetIsRightDrag(bool enable) { isRightDrag_ = enable; }
 
 private:
+	void MoveInput(bool input, Vector3 speed);
+
 	// 累積回転行列
 	Matrix4x4 matRot_;
 	// ローカル座標
@@ -40,11 +42,11 @@ private:
 
 	Matrix4x4 viewProjectionMatrix_;
 
-	float moveSpeed_ = 0.5f;
+	float speed_ = 1.0f;
 	float rotateSpeed_ = 0.005f;
 
 	POINT preMousePos_ = {};
 	bool isRightDrag_ = false;
-
+	Vector3 move_;
 };
 

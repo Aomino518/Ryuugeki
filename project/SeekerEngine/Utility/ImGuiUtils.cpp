@@ -369,3 +369,12 @@ bool ImGuiUtils::DrawEditParticleConfig2D(ParticleConfig& config)
 	return changed;
 #endif
 }
+
+void ImGuiUtils::DrawTranslate3D(Vector3& position)
+{
+#ifdef USE_IMGUI
+	ImGui::Text("X : %0.2f", position.x);
+	ImGui::Text("Y : %0.2f", position.y);
+	ImGui::Text("Z : %0.2f", position.z);
+#endif
+}

@@ -221,7 +221,7 @@ void EnemyManager::UpdatePlayerBullet(std::unique_ptr<Bullet>& bullet)
 void EnemyManager::UpdateBoss()
 {
 	auto player = player_.lock();
-	if (!isBossSpawned_ && elapsedTime_ >= 50.0f) {
+	if (!isBossSpawned_ && elapsedTime_ >= 55.0f) {
 		const Vector3 routePos = player->GetScrollPosition();
 		boss_->Init(Vector3{ routePos.x, routePos.y, player->GetPosition().z + 50.0f }, player->GetPosition());
 		isBossSpawned_ = true;

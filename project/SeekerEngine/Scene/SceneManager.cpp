@@ -12,15 +12,6 @@ SceneManager* SceneManager::GetInstance() {
 }
 
 void SceneManager::Update() {
-	// 保存済みならStopで元の編集シーンへ
-	if (runMode_ == RunMode::Play && requestedRunMode_ == RunMode::Edit && editSnapshot_.has_value()) {
-		if (!RestoreEditScene()) {
-			requestedRunMode_ = runMode_;
-		}
-
-		return;
-	}
-
 	if (nextScene_) {
 		// 旧シーン
 		if (scene_) {
@@ -46,6 +37,15 @@ void SceneManager::Update() {
 			editSnapshot_ = Editor::GetInstance()->CaptureSceneJson();
 			editSceneName_ = scene_->GetSceneName();
 			Logger::Write("Captured edit snapshot: " + editSceneName_);
+		}
+
+		// 保存済みならStopで元の編集シーンへ
+		if (runMode_ == RunMode::Play && requestedRunMode_ == RunMode::Edit && editSnapshot_.has_value()) {
+			if (!RestoreEditScene()) {
+				requestedRunMode_ = runMode_;
+			}
+
+			return;
 		}
 
 		runMode_ = requestedRunMode_;

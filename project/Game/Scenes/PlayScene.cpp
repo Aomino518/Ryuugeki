@@ -242,11 +242,6 @@ void PlayScene::OnEnterPlay()
 
 void PlayScene::OnEnterEdit()
 {
-	auto* soundMgr = SoundManager::GetInstance();
-
-	soundMgr->StopBGM();
-	soundMgr->StopSE();
-
 	auto* camMgr = CameraManager::GetInstance();
 	// 元のゲームカメラの番号を保存
 	savedGameCameraIndex_ = camMgr->GetActtiveCamIndex();

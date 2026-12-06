@@ -3,6 +3,7 @@
 #include "SceneIncludes.h"
 #include <numbers>
 #include <algorithm>
+#include "Utilities/CommonFunction.h"
 
 void ClearScene::Init()
 {
@@ -17,13 +18,7 @@ void ClearScene::Init()
 	//===========================
 	// カメラマネージャー
 	//===========================
-	auto camMgr = CameraManager::GetInstance();
-	camMgr->SetActiveCameraByName("MainCamera");
-	camMgr->GetCamera("MainCamera")->SetIsLerp(false);
-	auto entityCommon = Entity3DCommon::GetInstance();
-	entityCommon->SetCameraManager(camMgr);
-	entityCommon->SetDebugCamera(camMgr->GetDebugCamera());
-	entityCommon->SetDefaultCamera(camMgr->GetActiveCamera());
+	CommonFunction::InitCamera();
 
 	//===========================
 	// テクスチャ
@@ -36,16 +31,14 @@ void ClearScene::Init()
 	// スプライト
 	//===========================
 	sprGameClear_ = std::make_unique<Sprite>();
-	sprGameClear_->Init();
-	sprGameClear_->Create(texUiGameClear_, { 620.0f, 215.0f }, Color::WHITE);
+	sprGameClear_->CreateRegisteredSprite("sprGameClear", sprGameClear_.get(),
+		texUiGameClear_, { 620.0f, 215.0f }, Color::WHITE);
 	sprGameClear_->SetAnchorPoint({ 0.5f, 0.5f });
-	Editor::GetInstance()->RegisterSprite("sprGameClear", sprGameClear_.get());
 
 	sprUiSpaceBackTitle_ = std::make_unique<Sprite>();
-	sprUiSpaceBackTitle_->Init();
-	sprUiSpaceBackTitle_->Create(texUiBackTitle_, { 370.0f, 510.0f }, Color::WHITE);
-	Editor::GetInstance()->RegisterSprite("sprUiSpaceBackTitle", sprUiSpaceBackTitle_.get());
-
+	sprUiSpaceBackTitle_->CreateRegisteredSprite("sprUiSpaceBackTitle", sprUiSpaceBackTitle_.get(),
+		texUiBackTitle_, { 370.0f, 510.0f }, Color::WHITE);
+	
 	//===========================
 	// モデル
 	//===========================

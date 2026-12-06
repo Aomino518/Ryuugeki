@@ -20,6 +20,9 @@ public:
 
 	void Draw();
 
+	void CreateRegisteredSprite(const std::string& name, Sprite* sprite, uint32_t textureId,
+		const Vector2& pos, const Vector4& color, const Vector2& size = { 0.0f, 0.0f });
+
 	bool Pick(float x, float y) const;
 
 	void ResetPickingState() { drawnForPicking_ = false; }

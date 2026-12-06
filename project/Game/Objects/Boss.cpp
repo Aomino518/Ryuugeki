@@ -244,9 +244,7 @@ void Boss::UpdateMovement(const Vector3& playerPosition)
 		}
 	}
 
-	position_ = translate;
-	sphere_.center = translate;
-	model_->SetTranslate(translate);
+	SetPosition(translate);
 }
 
 void Boss::UpdateAttack(const Vector3& playerPosition)
@@ -341,9 +339,7 @@ void Boss::StartRush(const Vector3& playerPosition)
 		break;
 	}
 
-	position_ = translate;
-	sphere_.center = translate;
-	model_->SetTranslate(translate);
+	SetPosition(translate);
 }
 
 void Boss::UpdateRush(const Vector3& playerPosition)
@@ -381,9 +377,7 @@ void Boss::UpdateRush(const Vector3& playerPosition)
 		break;
 	}
 
-	position_ = translate;
-	sphere_.center = translate;
-	model_->SetTranslate(translate);
+	SetPosition(translate);
 
 	if (t >= 1.0f) {
 		isRushing_ = false;
@@ -414,6 +408,13 @@ void Boss::Transition()
 
 	sphere_.center = position_;
 	model_->SetTranslate(position_);
+}
+
+void Boss::SetPosition(const Vector3& position)
+{
+	position_ = position;
+	sphere_.center = position;
+	model_->SetTranslate(position);
 }
 
 Boss::RushDirection Boss::NextDirection(RushDirection direction)

@@ -7,6 +7,7 @@
 #include "GameTime.h"
 #include <numbers>
 #include "Vector3.h"
+#include "Utilities/CommonFunction.h"
 
 void Enemy::RequestStateChange(std::unique_ptr<IEnemyState> nextState)
 {
@@ -46,13 +47,7 @@ void Enemy::Update() {
 	sphere_.center = transform_.translate;
 	UpdateShooting();
 
-	if (debugHitTimer_ > 0) {
-		debugHitTimer_--;
-
-		if (debugHitTimer_ <= 0) {
-			debugIsHit_ = false;
-		}
-	}
+	CommonFunction::UpdateDebugHit(debugHitTimer_, debugIsHit_);
 
 	UpdateVisuals();
 }

@@ -5,6 +5,7 @@
 #include "GameTime.h"
 #include "Player.h"
 #include "MathFunc.h"
+#include "Utilities/CommonFunction.h"
 
 void EnemyBullet::Init(const Vector3& position)
 {
@@ -19,13 +20,7 @@ void EnemyBullet::Init(const Vector3& position)
 
 void EnemyBullet::Update()
 {
-	if (debugHitTimer_ > 0) {
-		debugHitTimer_--;
-
-		if (debugHitTimer_ <= 0) {
-			debugIsHit_ = false;
-		}
-	}
+	CommonFunction::UpdateDebugHit(debugHitTimer_, debugIsHit_);
 
 	if (isShot_) {
 		Vector3 pos = model_->GetTranslate();
@@ -45,14 +40,7 @@ void EnemyBullet::Update()
 
 void EnemyBullet::UpdateVisuals()
 {
-	auto* camMgr = CameraManager::GetInstance();
-	if (!camMgr->GetIsDebug()) {
-		Camera* camera = camMgr->GetActiveCamera();
-
-		model_->SetCamera(camera);
-	}
-
-	model_->Update();
+	CommonFunction::UpdateModelVisuals(model_.get());
 }
 
 void EnemyBullet::Draw()

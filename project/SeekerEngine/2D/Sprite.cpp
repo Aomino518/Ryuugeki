@@ -1,5 +1,6 @@
 #include "Sprite.h"
 #include "SpriteCommon.h"
+#include "Editor.h"
 #ifdef USE_IMGUI
 #include "imgui.h"
 #endif
@@ -166,6 +167,13 @@ void Sprite::Draw()
 	Graphics::GetInstance()->AddDrawCallCount();
 
 	drawnForPicking_ = true;
+}
+
+void Sprite::CreateRegisteredSprite(const std::string& name, Sprite* sprite, uint32_t textureId, const Vector2& pos, const Vector4& color, const Vector2& size)
+{
+	Init();
+	Create(textureId, pos, color, size);
+	Editor::GetInstance()->RegisterSprite(name, sprite);
 }
 
 bool Sprite::Pick(float x, float y) const

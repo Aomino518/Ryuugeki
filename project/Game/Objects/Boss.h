@@ -54,6 +54,7 @@ private:
 	void StartRush(const Vector3& playerPosition);
 	void UpdateRush(const Vector3& playerPosition);
 	void Transition();
+	void SetPosition(const Vector3& position);
 
 	Vector3 position_{};
 	Sphere sphere_{};

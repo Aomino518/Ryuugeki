@@ -4,6 +4,7 @@
 #include "SceneIncludes.h"
 #include "Utilities/InputUtility.h"
 #include "PlayerAliveState.h"
+#include "Utilities/CommonFunction.h"
 
 void Player::RequestStateChange(std::unique_ptr<IPlayerState> nextState)
 {
@@ -52,13 +53,7 @@ void Player::SetScrollPosition(const Vector3& position)
 }
 
 void Player::Update() {
-	if (debugHitTimer_ > 0) {
-		debugHitTimer_--;
-
-		if (debugHitTimer_ <= 0) {
-			debugIsHit_ = false;
-		}
-	}
+	CommonFunction::UpdateDebugHit(debugHitTimer_, debugIsHit_);
 
 	if (state_) {
 		state_->Update(*this);

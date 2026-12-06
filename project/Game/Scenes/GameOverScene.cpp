@@ -2,6 +2,7 @@
 #include "SeekerEngine.h"
 #include "SceneIncludes.h"
 #include "MathFunc.h"
+#include "Utilities/CommonFunction.h"
 
 void GameOverScene::Init()
 {
@@ -17,13 +18,7 @@ void GameOverScene::Init()
 	//===========================
 	// カメラマネージャー
 	//===========================
-	auto camMgr = CameraManager::GetInstance();
-	camMgr->SetActiveCameraByName("MainCamera");
-	camMgr->GetCamera("MainCamera")->SetIsLerp(false);
-	auto entityCommon = Entity3DCommon::GetInstance();
-	entityCommon->SetCameraManager(camMgr);
-	entityCommon->SetDebugCamera(camMgr->GetDebugCamera());
-	entityCommon->SetDefaultCamera(camMgr->GetActiveCamera());
+	CommonFunction::InitCamera();
 
 	//===========================
 	// テクスチャ
@@ -36,15 +31,13 @@ void GameOverScene::Init()
 	// スプライト
 	//===========================
 	sprGameOver_ = std::make_unique<Sprite>();
-	sprGameOver_->Init();
-	sprGameOver_->Create(texUiGameOver_, { 620.0f, 215.0f }, Color::WHITE);
+	sprGameOver_->CreateRegisteredSprite("sprGameOver", sprGameOver_.get(),
+		texUiGameOver_, { 620.0f, 215.0f }, Color::WHITE);
 	sprGameOver_->SetAnchorPoint({ 0.5f, 0.5f });
-	Editor::GetInstance()->RegisterSprite("sprGameOver", sprGameOver_.get());
 
 	sprUiSpaceBackTitle_ = std::make_unique<Sprite>();
-	sprUiSpaceBackTitle_->Init();
-	sprUiSpaceBackTitle_->Create(texUiBackTitle_, { 370.0f, 510.0f }, Color::WHITE);
-	Editor::GetInstance()->RegisterSprite("sprUiSpaceBackTitle", sprUiSpaceBackTitle_.get());
+	sprUiSpaceBackTitle_->CreateRegisteredSprite("sprUiSpaceBackTitle", sprUiSpaceBackTitle_.get(),
+		texUiBackTitle_, { 370.0f, 510.0f }, Color::WHITE);
 
 	//===========================
 	// モデル

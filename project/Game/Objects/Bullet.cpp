@@ -1,6 +1,7 @@
 #include "Bullet.h"
 #include "Enemy.h"
 #include "SceneIncludes.h"
+#include "Utilities/CommonFunction.h"
 
 void Bullet::Init(const Vector3& position) {
 	model_ = std::make_unique<Entity3D>();
@@ -11,13 +12,7 @@ void Bullet::Init(const Vector3& position) {
 }
 
 void Bullet::Update() {
-	if (debugHitTimer_ > 0) {
-		debugHitTimer_--;
-
-		if (debugHitTimer_ <= 0) {
-			debugIsHit_ = false;
-		}
-	}
+	CommonFunction::UpdateDebugHit(debugHitTimer_, debugIsHit_);
 
 	if (isShot_) {
 		Vector3 pos = model_->GetTranslate();
@@ -46,14 +41,7 @@ void Bullet::Update() {
 
 void Bullet::UpdateVisuals()
 {
-	auto* camMgr = CameraManager::GetInstance();
-	if (!camMgr->GetIsDebug()) {
-		Camera* camera = camMgr->GetActiveCamera();
-
-		model_->SetCamera(camera);
-	}
-
-	model_->Update();
+	CommonFunction::UpdateModelVisuals(model_.get());
 }
 
 void Bullet::Draw() {

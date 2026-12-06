@@ -1,6 +1,7 @@
 #include "Buildings.h"
 #include "ModelManager.h"
 #include "Editor.h"
+#include "Utilities/CommonFunction.h"
 
 void Buildings::Init()
 {
@@ -55,26 +56,14 @@ void Buildings::Draw()
 void Buildings::UpdateVisuals()
 {
 	for (auto& ground_highway : ground_highways_) {
-		if (!CameraManager::GetInstance()->GetIsDebug()) {
-			auto* camera = CameraManager::GetInstance()->GetActiveCamera();
-			ground_highway->SetCamera(camera);
-		}
-		ground_highway->Update();
+		CommonFunction::UpdateModelVisuals(ground_highway.get());
 	}
 
 	for (auto& highway : highways_) {
-		if (!CameraManager::GetInstance()->GetIsDebug()) {
-			auto* camera = CameraManager::GetInstance()->GetActiveCamera();
-			highway->SetCamera(camera);
-		}
-		highway->Update();
+		CommonFunction::UpdateModelVisuals(highway.get());
 	}
 
 	for (auto& building : buildings_) {
-		if (!CameraManager::GetInstance()->GetIsDebug()) {
-			auto* camera = CameraManager::GetInstance()->GetActiveCamera();
-			building->SetCamera(camera);
-		}
-		building->Update();
+		CommonFunction::UpdateModelVisuals(building.get());
 	}
 }

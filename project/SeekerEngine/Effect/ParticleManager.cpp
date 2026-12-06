@@ -191,7 +191,7 @@ void ParticleManager::Shutdown()
 	Logger::Write("ParticleManager Shutdown");
 }
 
-void ParticleManager::Emit(const std::string name, 
+void ParticleManager::Emit(const std::string& name, 
 	const ParticleConfig& config,
 	const Vector3& position,
 	uint32_t count)

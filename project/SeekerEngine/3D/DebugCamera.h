@@ -29,7 +29,7 @@ public:
 	void SetIsRightDrag(bool enable) { isRightDrag_ = enable; }
 
 private:
-	void MoveInput(bool input, Vector3 speed);
+	void MoveInput(bool input, const Vector3& speed);
 
 	// 累積回転行列
 	Matrix4x4 matRot_;

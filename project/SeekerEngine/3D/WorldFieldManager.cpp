@@ -9,7 +9,7 @@ WorldFieldManager* WorldFieldManager::GetInstance() {
 	return &instance;
 }
 
-void WorldFieldManager::CreateWorldField(std::string name, Vector3 position, Vector3 acceleration, AABB area, bool isActive)
+void WorldFieldManager::CreateWorldField(const std::string name, const Vector3 position, const Vector3 acceleration, const AABB area, bool isActive)
 {
 	AccelerationField field;
 	field.SetSpace(FieldSpace::World);

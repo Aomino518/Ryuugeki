@@ -6,7 +6,7 @@
 #include "Player.h"
 #include "Enemy.h"
 
-void EnemyManager::Init(std::shared_ptr<Player> player) {
+void EnemyManager::Init(const std::shared_ptr<Player>& player) {
 	enemies_.clear();
 	spawnList_.clear();
 	player_ = player;

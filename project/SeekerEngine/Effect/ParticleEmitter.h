@@ -36,7 +36,7 @@ public:
 	// Setter関数
 	void SetCount(uint32_t count) { this->count_ = count; }
 	void SetFrenquency(float frequency) { this->frequency_ = frequency; }
-	void SetTransform(Transform transform) { this->transform_ = transform; }
+	void SetTransform(const Transform& transform) { this->transform_ = transform; }
 	void SetConfig(const ParticleConfig& config) { this->config_ = config; };
 	void SetSpawnShapeBox(const Vector3& min, const Vector3& max);
 	void SetSpawnShapeSphere(float radius);

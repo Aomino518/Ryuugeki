@@ -23,7 +23,7 @@ public:
 	/// <summary>
 	/// 初期化処理
 	/// </summary>
-	void Init(DxcCompiler dxcCompiler, ID3D12RootSignature* rootSignature);
+	void Init(const DxcCompiler& dxcCompiler, ID3D12RootSignature* rootSignature);
 
 	/// <summary>
 	/// 終了処理

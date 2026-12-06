@@ -34,8 +34,8 @@ public:
 	}
 
 	Transform& TransformRef() { return transform_; }
-	void SetMaterial(Vector4 material) { materialData->color = material; }
-	void SetUvTransform(Transform uvTransform) { uvTransform_ = uvTransform; }
+	void SetMaterial(const Vector4& material) { materialData->color = material; }
+	void SetUvTransform(const Transform& uvTransform) { uvTransform_ = uvTransform; }
 
 	// Getter
 	Vector2 GetPosition() const { return { transform_.translate.x, transform_.translate.y }; }

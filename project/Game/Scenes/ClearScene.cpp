@@ -84,6 +84,7 @@ void ClearScene::Init()
 		sprGameClear_->SetSize({ 0.0f, 0.0f });
 	}
 
+	auto camMgr = CameraManager::GetInstance();
 	std::string error;
 	if (!camMgr->LoadCameraFile(
 		"resources/json/cameras/clearScene_Enter.json", error)) {

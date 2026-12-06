@@ -45,7 +45,9 @@ void Weapon::Draw()
 void Weapon::DebugDraw()
 {
 	for (auto& bullet : bullets_) {
-		bullet->DebugDraw();
+		if (bullet->GetIsShot()) {
+			bullet->DebugDraw();
+		}
 	}
 }
 

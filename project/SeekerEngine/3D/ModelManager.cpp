@@ -42,7 +42,7 @@ Model* ModelManager::FindModel(const std::string& filePath)
 	return nullptr;
 }
 
-std::vector<std::string> ModelManager::Split(std::string str, char del)
+std::vector<std::string> ModelManager::Split(const std::string& str, char del)
 {
 	std::vector<std::string> result;
 	std::string subStr;

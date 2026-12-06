@@ -10,7 +10,7 @@ DebugDraw2D* DebugDraw2D::GetInstance() {
 	return &instance;
 }
 
-void DebugDraw2D::Init(DxcCompiler dxcCompiler, ID3D12RootSignature* rootSignature) {
+void DebugDraw2D::Init(const DxcCompiler& dxcCompiler, ID3D12RootSignature* rootSignature) {
 	graphics_ = Graphics::GetInstance();
 	rootSignature_ = rootSignature;
 	CreateGraphicPipeline(dxcCompiler);

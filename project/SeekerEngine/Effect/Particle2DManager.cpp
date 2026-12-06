@@ -170,7 +170,7 @@ void Particle2DManager::Shutdown()
 	Logger::Write("Particle2DManager Shutdown");
 }
 
-void Particle2DManager::Emit(const std::string name, const ParticleConfig& config, const Vector3& position, uint32_t count)
+void Particle2DManager::Emit(const std::string& name, const ParticleConfig& config, const Vector3& position, uint32_t count)
 {
 	std::uniform_real_distribution<float> distColor(0.0f, 1.0f);
 

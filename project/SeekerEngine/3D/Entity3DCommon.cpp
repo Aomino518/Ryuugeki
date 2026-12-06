@@ -8,7 +8,7 @@ Entity3DCommon* Entity3DCommon::GetInstance()
 	return &instance;
 }
 
-void Entity3DCommon::Init(DxcCompiler dxcCompiler, ID3D12RootSignature* rootSignature)
+void Entity3DCommon::Init(const DxcCompiler& dxcCompiler, ID3D12RootSignature* rootSignature)
 {
 	graphics_ = Graphics::GetInstance();
 	rootSignature_ = rootSignature;

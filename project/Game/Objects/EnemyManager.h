@@ -19,7 +19,7 @@ class EnemyManager
 {
 public:
 	// 初期化
-	void Init(std::shared_ptr<Player> player);
+	void Init(const std::shared_ptr<Player>& player);
 
 	// 更新
 	void Update();

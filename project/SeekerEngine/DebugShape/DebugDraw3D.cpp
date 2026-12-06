@@ -9,7 +9,7 @@ DebugDraw3D* DebugDraw3D::GetInstance() {
 	return &instance;
 }
 
-void DebugDraw3D::Init(DxcCompiler dxcCompiler, ID3D12RootSignature* rootSignature) {
+void DebugDraw3D::Init(const DxcCompiler& dxcCompiler, ID3D12RootSignature* rootSignature) {
 	graphics_ = Graphics::GetInstance();
 	rootSignature_ = rootSignature;
 	this->cameraManager_ = CameraManager::GetInstance();

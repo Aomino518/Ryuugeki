@@ -16,7 +16,7 @@ public:
 	// シングルトンインスタンスの取得
 	static Entity3DCommon* GetInstance();
 
-	void Init(DxcCompiler dxcCompiler, ID3D12RootSignature* rootSignature);
+	void Init(const DxcCompiler& dxcCompiler, ID3D12RootSignature* rootSignature);
 
 	void ApplyPipeline();
 

@@ -20,7 +20,7 @@ public:
 	/// </summary>
 	/// <param name="dxcCompiler">DXCコンパイラ</param>
 	/// <param name="rootSignature">ルートシグネチャ</param>
-	void Init(DxcCompiler dxcCompiler, ID3D12RootSignature* rootSignature);
+	void Init(const DxcCompiler& dxcCompiler, ID3D12RootSignature* rootSignature);
 
 	/// <summary>
 	/// 終了処理

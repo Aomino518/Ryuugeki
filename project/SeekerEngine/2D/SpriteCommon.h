@@ -12,7 +12,7 @@ class SpriteCommon {
 public:
 	// シングルトンインスタンスの取得
 	static SpriteCommon* GetInstance();
-	void Init(DxcCompiler dxcCompiler, ID3D12RootSignature* rootSignature);
+	void Init(const DxcCompiler& dxcCompiler, ID3D12RootSignature* rootSignature);
 	void ApplyPipeline();
 
 	void Shutdown();

@@ -72,7 +72,7 @@ Matrix4x4 DebugCamera::GetBillboardMatrix() {
 	return invView;
 }
 
-void DebugCamera::MoveInput(bool input, Vector3 speed)
+void DebugCamera::MoveInput(bool input, const Vector3& speed)
 {
 	if (input) {
 		move_ = speed;

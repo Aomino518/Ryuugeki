@@ -10,7 +10,7 @@ WorldField2DManager* WorldField2DManager::GetInstance()
 	return &instance;
 }
 
-void WorldField2DManager::CreateWorldField(std::string name, Vector2 position, Vector2 acceleration, AABB2D area, bool isActive)
+void WorldField2DManager::CreateWorldField(const std::string name, Vector2 position, Vector2 acceleration, const AABB2D area, bool isActive)
 {
 	AccelerationField2D field;
 	field.SetSpace(FieldSpace::World);

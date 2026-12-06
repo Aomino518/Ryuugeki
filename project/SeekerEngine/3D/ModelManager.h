@@ -43,7 +43,7 @@ private:
 	/// <param name="str">文字列</param>
 	/// <param name="del">区切る対象文字</param>
 	/// <returns>分離した文字列</returns>
-	std::vector<std::string> Split(std::string str, char del);
+	std::vector<std::string> Split(const std::string& str, char del);
 
 	// モデルデータ
 	std::map<std::string, std::unique_ptr<Model>> models_;

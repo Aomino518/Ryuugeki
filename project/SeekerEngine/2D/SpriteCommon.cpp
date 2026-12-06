@@ -8,7 +8,7 @@ SpriteCommon* SpriteCommon::GetInstance()
 	return &instance;
 }
 
-void SpriteCommon::Init(DxcCompiler dxcCompiler, ID3D12RootSignature* rootSignature)
+void SpriteCommon::Init(const DxcCompiler& dxcCompiler, ID3D12RootSignature* rootSignature)
 {
 	graphics_ = Graphics::GetInstance();
 	rootSignature_ = rootSignature;

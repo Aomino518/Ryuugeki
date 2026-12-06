@@ -8,10 +8,10 @@ public:
 	static WorldField2DManager* GetInstance();
 
 	void CreateWorldField(
-		std::string name,
+		const std::string name,
 		Vector2 position = { 0.0f, 0.0f },
 		Vector2 acceleration = { 0.0f, 0.0f },
-		AABB2D area = { {-1.0f, -1.0f }, {1.0f, 1.0f } },
+		const AABB2D area = { {-1.0f, -1.0f }, {1.0f, 1.0f } },
 		bool isActive = true);
 
 	/// <summary>
@@ -28,7 +28,7 @@ public:
 	const std::unordered_map<std::string, AccelerationField2D>& GetWorldFieldMap() const { return worldFields_; }
 
 	// Setter関数
-	void SetField(std::string name, AccelerationField2D field) { this->worldFields_[name] = field; }
+	void SetField(const std::string name, const AccelerationField2D field) { this->worldFields_[name] = field; }
 
 	void DrawDebug();
 	void DrawImGui(const std::string& name);

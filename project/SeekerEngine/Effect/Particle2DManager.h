@@ -30,7 +30,7 @@ public:
 	void Update();
 	void Draw();
 	void Shutdown();
-	void Emit(const std::string name,
+	void Emit(const std::string& name,
         const ParticleConfig& config,
         const Vector3& position = { 0.0f, 0.0f },
         uint32_t count = 10);

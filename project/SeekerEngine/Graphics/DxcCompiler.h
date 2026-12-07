@@ -16,7 +16,7 @@ public:
 		// CompilerするShaderファイルへのパス
 		const std::wstring& filePath,
 		// Compilerに使用するProfile
-		const wchar_t* profile);
+		const wchar_t* profile) const;
 
 	IDxcUtils* GetDxcUtils() const { return dxcUtils_.Get(); }
 	IDxcCompiler3* GetDxcCompiler() const { return dxcCompiler_.Get(); }

@@ -22,7 +22,7 @@ Matrix4x4 Add(const Matrix4x4& m1, const Matrix4x4& m2);
 Vector3 Subtract(const Vector3& v1, const Vector3& v2);
 Matrix4x4 Subtract(const Matrix4x4& m1, const Matrix4x4& m2);
 
-Vector3 Multiply(const float& scalor, const Vector3& v);
+Vector3 Multiply(float scalor, const Vector3& v);
 // <summary>
 /// X軸回転行列関数
 /// </summary>
@@ -120,7 +120,7 @@ bool IsCollision(const Sphere& s1, const Sphere& s2);
 /// <param name="end">終わりの数値</param>
 /// <param name="t">時間</param>
 /// <returns>線形補完値</returns>
-float Lerp(const float start, const float end, float t);
+float Lerp(float start, float end, float t);
 
 Vector3 GetForwardFromTransform(const Vector3& rotate);
 
@@ -142,7 +142,7 @@ Matrix4x4& operator*=(Matrix4x4& mat, float scalar);
 
 Matrix4x4& operator*=(Matrix4x4& lhs, const Matrix4x4& rhs);
 
-Vector2 Lerp(const Vector2& v1, const Vector2& v2, float t);
+Vector2 Lerp(Vector2 v1, Vector2 v2, float t);
 // 線形補間関数Vector3
 Vector3 Lerp(const Vector3& v1, const Vector3& v2, float t);
 // 線形補間関数Vector4

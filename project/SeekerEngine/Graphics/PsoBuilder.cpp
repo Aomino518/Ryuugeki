@@ -8,12 +8,12 @@ void PsoBuilder::Init(Graphics* graphics)
 
 D3D12_GRAPHICS_PIPELINE_STATE_DESC PsoBuilder::CreatePsoDesc(
 	Microsoft::WRL::ComPtr<ID3D12RootSignature> rootSignature, 
-	const D3D12_INPUT_LAYOUT_DESC inputLayout,
+	const D3D12_INPUT_LAYOUT_DESC& inputLayout,
 	Microsoft::WRL::ComPtr<IDxcBlob> vsBlob, 
 	Microsoft::WRL::ComPtr<IDxcBlob> psBlob, 
-	const D3D12_BLEND_DESC blendState,
-	const D3D12_RASTERIZER_DESC rasterizerDesc,
-	const D3D12_DEPTH_STENCIL_DESC depthStencilDesc,
+	const D3D12_BLEND_DESC& blendState,
+	const D3D12_RASTERIZER_DESC& rasterizerDesc,
+	const D3D12_DEPTH_STENCIL_DESC& depthStencilDesc,
 	D3D12_PRIMITIVE_TOPOLOGY_TYPE topologyType
 	)
 {
@@ -44,7 +44,7 @@ D3D12_GRAPHICS_PIPELINE_STATE_DESC PsoBuilder::CreatePsoDesc(
     return desc_;
 }
 
-Microsoft::WRL::ComPtr<ID3D12PipelineState> PsoBuilder::BuildPso(const D3D12_GRAPHICS_PIPELINE_STATE_DESC desc)
+Microsoft::WRL::ComPtr<ID3D12PipelineState> PsoBuilder::BuildPso(const D3D12_GRAPHICS_PIPELINE_STATE_DESC& desc)
 {
 	Microsoft::WRL::ComPtr<ID3D12PipelineState> pso_ = nullptr;
 	HRESULT hr = graphics_->GetDevice()->CreateGraphicsPipelineState(&desc,

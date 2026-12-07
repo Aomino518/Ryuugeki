@@ -102,7 +102,7 @@ private:
 	DebugDraw3D(const DebugDraw3D&) = delete;
 	DebugDraw3D& operator=(const DebugDraw3D&) = delete;
 
-	void CreateGraphicPipeline(DxcCompiler dxcCompiler);
+	void CreateGraphicPipeline(const DxcCompiler& dxcCompiler);
 	void CreateVertexBuffer();
 	void CreateTransformationMatrixResource();
 	void DrawWire();

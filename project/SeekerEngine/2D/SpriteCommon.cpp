@@ -87,7 +87,7 @@ void SpriteCommon::SetBlendMode(BlendMode mode)
 	}
 }
 
-void SpriteCommon::CreateGraphicPipeline(DxcCompiler dxcCompiler)
+void SpriteCommon::CreateGraphicPipeline(const DxcCompiler& dxcCompiler)
 {
 	depthStencilDesc_ = {};
 	// DepthStencilStateの設定

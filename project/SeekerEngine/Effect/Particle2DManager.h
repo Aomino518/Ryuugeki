@@ -26,7 +26,7 @@ class Particle2DManager
 public:
 	static Particle2DManager* GetInstance();
 
-	void Init(DxcCompiler& dxcCompiler, ID3D12RootSignature* rootSignature);
+	void Init(const DxcCompiler& dxcCompiler, ID3D12RootSignature* rootSignature);
 	void Update();
 	void Draw();
 	void Shutdown();
@@ -66,7 +66,7 @@ private:
 	Particle2DManager(const Particle2DManager&) = delete;
 	Particle2DManager& operator=(const Particle2DManager&) = delete;
 
-    void CreateGraphicPipline(DxcCompiler& dxcCompiler);
+    void CreateGraphicPipline(const DxcCompiler& dxcCompiler);
     void CreateSprite();
 
     // ランダム関数

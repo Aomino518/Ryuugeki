@@ -8,13 +8,13 @@ class JetEngineParticle
 public:
 	void Init(const std::string& name);
 
-	void Update(Vector3& position);
+	void Update(const Vector3& position);
 
 	void Draw();
 
 	void Unload();
 
-	void SetOffset(Vector3& offset) { offset_ = offset; }
+	void SetOffset(const Vector3& offset) { offset_ = offset; }
 private:
 	uint32_t texId_;
 	std::string name_;

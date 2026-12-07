@@ -89,13 +89,18 @@ void PlayScene::Update()
 	// GamepadInput内のデッドゾーン適用後の値
 	const Vector2 stick = gamepadInput_.GetMoveDirection();
 
-	const bool gamepadUsed = stick.x != 0.0f || stick.y != 0.0f || input->GetXbRightTrigger() > 0.1f;
+	const bool gamepadUsed = 
+		stick.x != 0.0f || 
+		stick.y != 0.0f || 
+		input->GetXbRightTrigger() > 0.1f ||
+		input->IsXbBtnPress(XINPUT_GAMEPAD_B);
 
 	const bool keyboardUsed =
 		input->IsPress(DIK_W) ||
 		input->IsPress(DIK_A) ||
 		input->IsPress(DIK_S) ||
 		input->IsPress(DIK_D) ||
+		input->IsPress(DIK_E) ||
 		input->IsPress(DIK_SPACE);
 
 	if (gamepadUsed) {

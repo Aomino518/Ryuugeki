@@ -20,6 +20,5 @@ namespace CommonFunction
 	/// カメラの共通初期化
 	/// </summary>
 	void InitCamera();
-
 };
 

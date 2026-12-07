@@ -105,7 +105,10 @@ void Player::DrawImGui()
 	ImGui::Begin("Player Status");
 	ImGui::Text("HP : %d", hp_);
 	ImGui::Text("isAlive : %s", isAlive_ ? "true" : "false");
+	ImGui::Text("isRoll : %s", isRoll_ ? "true" : "false");
 	ImGui::Text("invincibleTimer : %0.2f", invincibleTimer_);
+	ImGui::Text("coolTimer : %0.2f", coolTimer_);
+	ImGui::DragFloat("rollSpeed", &rollSpeed_, 1.0f, 1.0f, 20.0f);
 	ImGui::End();
 #endif
 }
@@ -124,7 +127,7 @@ void Player::SetInputStrategy(IInputStrategy* strategy, bool isController)
 
 void Player::Damage()
 {
-	if (state_) {
+	if (state_ && !isRoll_) {
 		state_->OnDamage(*this);
 	}
 
@@ -190,7 +193,10 @@ void Player::UpdateMovement()
 
 	const Vector2 inputDirection = GetMovementInput();
 
-	UpdateRotation(inputDirection);
+	UpdateRoll();
+	if (!isRoll_) {
+		UpdateRotation(inputDirection);
+	}
 	UpdateVelocity(inputDirection);
 	UpdatePosition();
 }
@@ -289,6 +295,37 @@ void Player::UpdateCamera()
 	if (!camMgr->GetIsDebug()) {
 		Camera* camera = camMgr->GetActiveCamera();
 		modelPlayer_->SetCamera(camera);
+	}
+}
+
+void Player::UpdateRoll()
+{
+	// クールタイム
+	if (coolTimer_ > 0.0f) {
+		coolTimer_ -= Time::GetDeltaTime();
+	} else {
+		coolTimer_ = 0.0f;
+	}
+
+	// 入力処理
+	auto input = Input::GetInstance();
+	const bool isTrigger = input->IsTrigger(DIK_E) || input->IsXbBtnTrigger(XINPUT_GAMEPAD_B);
+	if (isTrigger && (!isRoll_ && coolTimer_ == 0.0f)) {
+		isRoll_ = true;
+		coolTimer_ = coolTime_;
+	}
+
+	// 回転処理
+	if (isRoll_) {
+		Vector3 rot = modelPlayer_->GetRotate();
+		rot = rot * radToDeg;
+		rot.z += rollSpeed_;
+		if (rot.z >= 360.0f) {
+			rot.z = 0.0f;
+			isRoll_ = false;
+		}
+		rot = rot * degToRad;
+		modelPlayer_->SetRotate(rot);
 	}
 }
 

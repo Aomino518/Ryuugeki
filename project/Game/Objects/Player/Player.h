@@ -6,6 +6,7 @@
 #include "UI/HpBar.h"
 #include "IPlayerState.h"
 #include "IInputStrategy.h"
+#include <numbers>
 
 class Player
 {
@@ -40,6 +41,7 @@ public:
 	std::vector<std::unique_ptr<Bullet>>& GetBullets() { return weapon_.GetBullets(); }
 	Sphere GetSphere() const { return sphere_; }
 	bool GetIsConroller() const { return isController_; }
+	bool GetIsRoll() const { return isRoll_; }
 
 	// Setter
 	void SetPosition(const Vector3& pos) { modelPlayer_->SetTranslate(pos); }
@@ -92,6 +94,8 @@ private:
 	/// </summary>
 	void UpdateCamera();
 	
+	void UpdateRoll();
+
 	void UpdateHitEffect();
 	void ApplyStateChange();
 
@@ -144,5 +148,13 @@ private:
 	float invincibleTime_ = 2.0f;
 
 	IInputStrategy* inputStrategy_ = nullptr;
+
+	// ローリング
+	bool isRoll_ = false;
+	float rollSpeed_ = 16.0f;
+	static constexpr float radToDeg = 180.0f / std::numbers::pi_v<float>;
+	static constexpr float degToRad = std::numbers::pi_v<float> / 180.0f;
+	float coolTime_ = 2.0f;
+	float coolTimer_ = 0.0f;
 };
 

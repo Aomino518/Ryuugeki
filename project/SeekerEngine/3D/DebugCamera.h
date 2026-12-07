@@ -24,8 +24,8 @@ public:
 	const bool IsRightDrag() const { return isRightDrag_; }
 	Matrix4x4 GetBillboardMatrix();
 
-	void SetTranslate(Vector3& translate) { translate_ = translate; }
-	void SetMatRot(Matrix4x4& matRot) { matRot_ = matRot; }
+	void SetTranslate(const Vector3& translate) { translate_ = translate; }
+	void SetMatRot(const Matrix4x4& matRot) { matRot_ = matRot; }
 	void SetIsRightDrag(bool enable) { isRightDrag_ = enable; }
 
 private:

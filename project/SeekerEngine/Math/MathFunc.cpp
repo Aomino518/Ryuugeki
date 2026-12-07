@@ -72,7 +72,7 @@ Matrix4x4 Subtract(const Matrix4x4& m1, const Matrix4x4& m2) {
 	return result;
 }
 
-Vector3 Multiply(const float& scalor, const Vector3& v) {
+Vector3 Multiply(float scalor, const Vector3& v) {
 	Vector3 result{};
 	result.x = v.x * scalor;
 	result.y = v.y * scalor;
@@ -423,7 +423,7 @@ bool IsCollision(const Sphere& s1, const Sphere& s2) {
 	return normalizedDistance <= 1.0f;
 }
 
-float Lerp(const float start, const float end, float t)
+float Lerp(float start, float end, float t)
 {
 	return start + (end - start) * t;
 }
@@ -464,12 +464,7 @@ bool IsCollision(const AABB2D& aabb, const Vector3& point)
 		(aabb.min.y <= point.y && point.y <= aabb.max.y);
 }
 
-float Lerp(const float& v1, const float& v2, float t)
-{
-	return v1 + (v2 - v1) * t;
-}
-
-Vector2 Lerp(const Vector2& v1, const Vector2& v2, float t)
+Vector2 Lerp(Vector2 v1, Vector2 v2, float t)
 {
 	return v1 + (v2 - v1) * t;
 }

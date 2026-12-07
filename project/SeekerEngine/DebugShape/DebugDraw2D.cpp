@@ -361,7 +361,7 @@ void DebugDraw2D::Draw() {
 	DrawSolid();
 }
 
-void DebugDraw2D::CreateGraphicPipeline(DxcCompiler dxcCompiler) {
+void DebugDraw2D::CreateGraphicPipeline(const DxcCompiler& dxcCompiler) {
 	depthStencilDesc_ = {};
 	// DepthStencilStateの設定
 	depthStencilDesc_.DepthEnable = false;

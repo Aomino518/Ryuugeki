@@ -370,7 +370,7 @@ void DebugDraw3D::DrawAABBSolid(const Vector3& position, const AABB& aabb, const
 	DrawPolygon(v0, v4, v5, color);
 }
 
-void DebugDraw3D::CreateGraphicPipeline(DxcCompiler dxcCompiler) {
+void DebugDraw3D::CreateGraphicPipeline(const DxcCompiler& dxcCompiler) {
 	depthStencilDesc_ = {};
 	// DepthStencilStateの設定
 	depthStencilDesc_.DepthEnable = false;

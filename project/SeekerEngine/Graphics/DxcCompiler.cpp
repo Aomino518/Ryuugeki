@@ -28,7 +28,7 @@ Microsoft::WRL::ComPtr<IDxcBlob> DxcCompiler::CompileShader(
 	// CompilerするShaderファイルへのパス
 	const std::wstring& filePath,
 	// Compilerに使用するProfile
-	const wchar_t* profile)
+	const wchar_t* profile) const
 {
 	std::ofstream logStream;
 	/*--1.hlslファイルを読む--*/

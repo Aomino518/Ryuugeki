@@ -5,6 +5,7 @@
 #include "ParticleManager.h"
 #include "TextureManager.h"
 #include "Editor.h"
+#include "Vector3.h"
 
 void JetEngineParticle::Init(const std::string& name)
 {
@@ -23,7 +24,7 @@ void JetEngineParticle::Init(const std::string& name)
 	Editor::GetInstance()->RegisterParticle(name_);
 }
 
-void JetEngineParticle::Update(Vector3& position)
+void JetEngineParticle::Update(const Vector3& position)
 {
 	Vector3 pos = position + offset_;
 	EmitterManager::GetInstance()->GetEmitter(name_)->SetTranslate(pos);

@@ -30,7 +30,7 @@ private:
 	SpriteCommon& operator=(const SpriteCommon&) = delete;
 
 	// グラフィックパイプラインの作成
-	void CreateGraphicPipeline(DxcCompiler dxcCompiler);
+	void CreateGraphicPipeline(const DxcCompiler& dxcCompiler);
 
 	void RebuildPso();
 

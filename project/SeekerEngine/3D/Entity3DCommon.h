@@ -42,7 +42,7 @@ private:
 	Entity3DCommon& operator=(const Entity3DCommon&) = delete;
 
 	// グラフィックパイプラインの作成
-	void CreateGraphicPipeline(DxcCompiler dxcCompiler);
+	void CreateGraphicPipeline(const DxcCompiler& dxcCompiler);
 
 	void RebuildPso();
 

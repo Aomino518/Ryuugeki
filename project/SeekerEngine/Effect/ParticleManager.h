@@ -35,7 +35,7 @@ class ParticleManager
 public:
 	static ParticleManager* GetInstance();
 
-	void Init(DxcCompiler& dxcCompiler, ID3D12RootSignature* rootSignature);
+	void Init(const DxcCompiler& dxcCompiler, ID3D12RootSignature* rootSignature);
 
 	void Update(CameraManager* cameraManager);
 
@@ -87,7 +87,7 @@ private:
     ParticleManager& operator=(const ParticleManager&) = delete;
 
     // グラフィックパイプラインを生成
-    void CreateGraphicsPipeline(DxcCompiler& dxcCompiler);
+    void CreateGraphicsPipeline(const DxcCompiler& dxcCompiler);
     // 板ポリの生成関数
     void CreatePlaneModel();
     // ワールド計算行列

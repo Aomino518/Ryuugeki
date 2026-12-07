@@ -22,7 +22,7 @@ Particle2DManager* Particle2DManager::GetInstance()
 	return &instance;
 }
 
-void Particle2DManager::Init(DxcCompiler& dxcCompiler, ID3D12RootSignature* rootSignature)
+void Particle2DManager::Init(const DxcCompiler& dxcCompiler, ID3D12RootSignature* rootSignature)
 {
 	graphics_ = Graphics::GetInstance();
 	rootSignature_ = rootSignature;
@@ -398,7 +398,7 @@ void Particle2DManager::LoadFromJson(const json& j, const std::string& name)
 	}
 }
 
-void Particle2DManager::CreateGraphicPipline(DxcCompiler& dxcCompiler)
+void Particle2DManager::CreateGraphicPipline(const DxcCompiler& dxcCompiler)
 {
 	depthStencilDesc_ = {};
 	// DepthStencilStateの設定

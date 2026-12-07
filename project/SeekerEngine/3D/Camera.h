@@ -24,10 +24,10 @@ public:
 	const Vector3& GetTergetRot() { return targetRot_; }
 	const Vector3& GetStartPos() { return startPos_; }
 	const Vector3& GetStartRot() { return startRot_; }
-	const float& GetSmoothSpeedPos() const { return smoothSpeedPos_; }
-	const float& GetSmoothSpeedRot() const { return smoothSpeedRot_; }
+	float GetSmoothSpeedPos() const { return smoothSpeedPos_; }
+	float GetSmoothSpeedRot() const { return smoothSpeedRot_; }
 	const bool GetIsLerp() const { return isLerp_; }
-	const float& GetDuration() { return duration_; }
+	float GetDuration() const { return duration_; }
 	const bool GetIsLerpEnd() const { return isLerpEnd_; }
 
 	// Setter
@@ -43,8 +43,8 @@ public:
 	void SetTergetRot(const Vector3& tergetRot) { this->targetRot_ = tergetRot; }
 	void SetStartPos(const Vector3& startPos) { this->startPos_ = startPos; }
 	void SetStartRot(const Vector3& startRot) { this->startRot_ = startRot; }
-	void SetSmoothSpeedPos(const float& speed) { this->smoothSpeedPos_ = speed; }
-	void SetSmoothSpeedRot(const float& speed) { this->smoothSpeedRot_ = speed; }
+	void SetSmoothSpeedPos(float speed) { this->smoothSpeedPos_ = speed; }
+	void SetSmoothSpeedRot(float speed) { this->smoothSpeedRot_ = speed; }
 	void SetIsLerp(bool enabled) { this->isLerp_ = enabled; }
 	void SetDuration(float duration) { this->duration_ = duration; }
 

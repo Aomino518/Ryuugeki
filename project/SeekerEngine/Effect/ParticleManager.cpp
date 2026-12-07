@@ -9,7 +9,7 @@ ParticleManager* ParticleManager::GetInstance()
 	return &instance;
 }
 
-void ParticleManager::Init(DxcCompiler& dxcCompiler, ID3D12RootSignature* rootSignature)
+void ParticleManager::Init(const DxcCompiler& dxcCompiler, ID3D12RootSignature* rootSignature)
 {
 	graphics_ = Graphics::GetInstance();
 	rootSignature_ = rootSignature;
@@ -441,7 +441,7 @@ Vector4 ParticleManager::RandomRange(std::mt19937& engine, const Vector4& min, c
 }
 
 // グラフィックパイプラインを生成する関数
-void ParticleManager::CreateGraphicsPipeline(DxcCompiler& dxcCompiler)
+void ParticleManager::CreateGraphicsPipeline(const DxcCompiler& dxcCompiler)
 {
 	depthStencilDesc_ = {};
 	// DepthStencilStateの設定

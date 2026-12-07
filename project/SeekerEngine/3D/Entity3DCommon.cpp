@@ -51,7 +51,7 @@ void Entity3DCommon::SetBlendMode(BlendMode mode)
 	}
 }
 
-void Entity3DCommon::CreateGraphicPipeline(DxcCompiler dxcCompiler)
+void Entity3DCommon::CreateGraphicPipeline(const DxcCompiler& dxcCompiler)
 {
 	depthStencilDesc_ = {};
 	// DepthStencilStateの設定

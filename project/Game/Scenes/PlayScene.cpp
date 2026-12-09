@@ -145,6 +145,7 @@ void PlayScene::Update()
 	// スプライトの更新処理
 	sprUiPlayOperate_->Update();
 	sprUiConroller_->Update();
+	sprUiEkey_->Update();
 	fade_.Update();
 }
 
@@ -166,6 +167,7 @@ void PlayScene::EditorUpdate()
 	// UIの編集内容を反映
 	sprUiPlayOperate_->Update();
 	sprUiConroller_->Update();
+	sprUiEkey_->Update();
 
 	ParticleManager::GetInstance()->UpdateVisuals(
 		CameraManager::GetInstance()
@@ -199,6 +201,7 @@ void PlayScene::Draw()
 
 	if (!isController_) {
 		sprUiPlayOperate_->Draw();
+		sprUiEkey_->Draw();
 	} else {
 		sprUiConroller_->Draw();
 	}
@@ -357,6 +360,7 @@ void PlayScene::LoadTexture()
 	texReticle_ = texMgr->Load("resources/sprites/ui_reticle.png");
 	texUiPlayOperate_ = texMgr->Load("resources/sprites/ui_play_operate.png");
 	texUiController_ = texMgr->Load("resources/sprites/controllerPlayScene.png");
+	texUiEkey_ = texMgr->Load("resources/sprites/ui_ekey.png");
 }
 
 void PlayScene::LoadSprite()
@@ -370,6 +374,9 @@ void PlayScene::LoadSprite()
 	sprUiConroller_->Init();
 	sprUiConroller_->Create(texUiController_, { 845.0f, 668.0f }, Color::WHITE);
 	Editor::GetInstance()->RegisterSprite("sprUiConroller", sprUiConroller_.get());
+
+	sprUiEkey_ = std::make_unique<Sprite>();
+	sprUiEkey_->CreateRegisteredSprite("sprUiEkey", sprUiEkey_.get(), texUiEkey_, Vector2{ 0.0f, 0.0f }, Color::WHITE);
 }
 
 void PlayScene::LoadModel()

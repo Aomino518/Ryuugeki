@@ -12,6 +12,12 @@
 #include "BlendStateUtils.h"
 #include "AccelerationField.h"
 
+enum class ParticleModelType {
+    Plane,
+    Ring,
+    Cylinder
+};
+
 struct ParticleGroup {
     // テクスチャ関連
     uint32_t textureIndex = 0;
@@ -27,6 +33,7 @@ struct ParticleGroup {
     bool useBillboard_ = false;
     // ブレンドモード
     BlendMode blendMode_ = kBlendModeNone;
+    ParticleModelType modelType_ = ParticleModelType::Plane;
 };
 
 class Graphics;
@@ -51,6 +58,8 @@ public:
         uint32_t count = 10);
 
     void SetBlendMode(const std::string& name, BlendMode mode);
+    void SetModelType(const std::string& name, ParticleModelType modelType);
+    ParticleModelType GetModelType(const std::string& name);
 
     void RebuildPso();
 
@@ -90,6 +99,8 @@ private:
     void CreateGraphicsPipeline(const DxcCompiler& dxcCompiler);
     // 板ポリの生成関数
     void CreatePlaneModel();
+    void CreateRingModel();
+    void CreateCylinderModel();
     // ワールド計算行列
     Matrix4x4 CalculateWorldMatrix(const Particle& particle, const std::string& name, bool isDebug);
     // WVP計算行列
@@ -135,6 +146,16 @@ private:
     Microsoft::WRL::ComPtr<ID3D12Resource> indexBuffer_;
     D3D12_VERTEX_BUFFER_VIEW vbView_{};
     D3D12_INDEX_BUFFER_VIEW  ibView_{};
+
+    Microsoft::WRL::ComPtr<ID3D12Resource> vertexBufferRing_;
+    Microsoft::WRL::ComPtr<ID3D12Resource> indexBufferRing_;
+    D3D12_VERTEX_BUFFER_VIEW vbViewRing_{};
+    D3D12_INDEX_BUFFER_VIEW ibViewRing_{};
+
+    Microsoft::WRL::ComPtr<ID3D12Resource> vertexBufferCylinder_;
+    Microsoft::WRL::ComPtr<ID3D12Resource> indexBufferCylinder_;
+    D3D12_VERTEX_BUFFER_VIEW vbViewCylinder_{};
+    D3D12_INDEX_BUFFER_VIEW ibViewCylinder_{};
 
     Microsoft::WRL::ComPtr<ID3D12Resource> materialResource;
     MaterialConstants* materialData = nullptr;

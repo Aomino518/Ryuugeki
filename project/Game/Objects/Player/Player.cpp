@@ -25,6 +25,7 @@ void Player::Init(const Vector3& position) {
 	// 武器の初期化
 	weapon_.Init(position);
 	dethParticle_.Init();
+	rollEffect_.Init("rollEffect");
 
 	modelPlayer_->SetTranslate(position);
 	scrollPosition_ = position;
@@ -61,6 +62,7 @@ void Player::Update() {
 	ApplyStateChange();
 
 	weapon_.Update();
+	rollEffect_.Update(modelPlayer_->GetTranslate());
 	UpdateHitEffect();
 	UpdateVisuals();
 	hpBar_.SetVisible(true);
@@ -79,6 +81,7 @@ void Player::UpdateVisuals()
 void Player::Draw() {
 	weapon_.Draw();
 	dethParticle_.Draw();
+	rollEffect_.Draw();
 
 	if (isAlive_) {
 		modelPlayer_->Draw();
@@ -311,6 +314,7 @@ void Player::UpdateRoll()
 	auto input = Input::GetInstance();
 	const bool isTrigger = input->IsTrigger(DIK_E) || input->IsXbBtnTrigger(XINPUT_GAMEPAD_B);
 	if (isTrigger && (!isRoll_ && coolTimer_ == 0.0f)) {
+		rollEffect_.Emit();
 		isRoll_ = true;
 		coolTimer_ = coolTime_;
 	}

@@ -7,6 +7,7 @@
 #include "IPlayerState.h"
 #include "IInputStrategy.h"
 #include <numbers>
+#include "Effects/RollEffect.h"
 
 class Player
 {
@@ -150,6 +151,7 @@ private:
 	IInputStrategy* inputStrategy_ = nullptr;
 
 	// ローリング
+	RollEffect rollEffect_;
 	bool isRoll_ = false;
 	float rollSpeed_ = 16.0f;
 	static constexpr float radToDeg = 180.0f / std::numbers::pi_v<float>;

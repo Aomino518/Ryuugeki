@@ -159,6 +159,7 @@ nlohmann::json Editor::CaptureSceneJson() const
 
 		particleJson["blendMode"] = managerJson["blendMode"];
 		particleJson["billboard"] = managerJson["billboard"];
+		particleJson["modelType"] = managerJson["modelType"];
 
 		root["particles"][name] = particleJson;
 	}

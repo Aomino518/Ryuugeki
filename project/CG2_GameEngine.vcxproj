@@ -166,6 +166,7 @@
     </ClCompile>
     <ClCompile Include="Game\Effects\JetEngineParticle.cpp" />
     <ClCompile Include="Game\System\GroundScrollSystem.cpp" />
+    <ClCompile Include="Game\Effects\RollEffect.cpp" />
     <ClCompile Include="SeekerEngine\Input\GamepadInput.cpp" />
     <ClCompile Include="Game\Objects\Boss.cpp" />
     <ClCompile Include="Game\Objects\Enemy\EnemyBullet.cpp" />
@@ -357,6 +358,7 @@
     </ClInclude>
     <ClInclude Include="Game\Effects\JetEngineParticle.h" />
     <ClInclude Include="Game\System\GroundScrollSystem.h" />
+    <ClInclude Include="Game\Effects\RollEffect.h" />
     <ClInclude Include="SeekerEngine\Input\GamepadInput.h" />
     <ClInclude Include="Game\Objects\Boss.h" />
     <ClInclude Include="Game\Objects\Enemy\EnemyBullet.h" />

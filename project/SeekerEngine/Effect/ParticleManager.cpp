@@ -29,6 +29,8 @@ void ParticleManager::Init(const DxcCompiler& dxcCompiler, ID3D12RootSignature* 
 	CreateGraphicsPipeline(dxcCompiler);
 	// 板ポリの生成
 	CreatePlaneModel();
+	CreateRingModel();
+	CreateCylinderModel();
 
 	cmdList_ = Graphics::GetCmdList();
 }
@@ -157,8 +159,22 @@ void ParticleManager::Draw()
 		cmdList_->IASetPrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
 
 		SrvManager::GetInstance()->PreDraw();
-		cmdList_->IASetVertexBuffers(0, 1, &vbView_);
-		cmdList_->IASetIndexBuffer(&ibView_);
+		const D3D12_VERTEX_BUFFER_VIEW* vertexView = &vbView_;
+		const D3D12_INDEX_BUFFER_VIEW* indexView = &ibView_;
+		switch (group.modelType_) {
+		case ParticleModelType::Ring:
+			vertexView = &vbViewRing_;
+			indexView = &ibViewRing_;
+			break;
+		case ParticleModelType::Cylinder:
+			vertexView = &vbViewCylinder_;
+			indexView = &ibViewCylinder_;
+			break;
+		default:
+			break;
+		}
+		cmdList_->IASetVertexBuffers(0, 1, vertexView);
+		cmdList_->IASetIndexBuffer(indexView);
 		cmdList_->SetGraphicsRootConstantBufferView(0, materialResource->GetGPUVirtualAddress());
 
 		if (group.instanceCount == 0) {
@@ -167,7 +183,8 @@ void ParticleManager::Draw()
 
 		cmdList_->SetGraphicsRootDescriptorTable(2, group.textureSrvHandle);
 		SrvManager::GetInstance()->SetGraphicsRootDescriptorTable(3, group.srvIndexCount);
-		cmdList_->DrawIndexedInstanced(6, group.instanceCount, 0, 0, 0);
+		const UINT indexCount = indexView->SizeInBytes / static_cast<UINT>(sizeof(uint32_t));
+		cmdList_->DrawIndexedInstanced(indexCount, group.instanceCount, 0, 0, 0);
 	}
 }
 
@@ -188,6 +205,10 @@ void ParticleManager::Shutdown()
 	materialResource.Reset();
 	vertexBuffer_.Reset();
 	indexBuffer_.Reset();
+	vertexBufferRing_.Reset();
+	indexBufferRing_.Reset();
+	vertexBufferCylinder_.Reset();
+	indexBufferCylinder_.Reset();
 	Logger::Write("ParticleManager Shutdown");
 }
 
@@ -247,6 +268,25 @@ void ParticleManager::SetBlendMode(const std::string& name, BlendMode mode)
 	}
 
 	it->second.blendMode_ = mode;
+}
+
+void ParticleManager::SetModelType(const std::string& name, ParticleModelType modelType)
+{
+	auto it = particleGroups.find(name);
+	if (it == particleGroups.end()) {
+		Logger::Write(Logger::LogLevel::Warning, name + " is not Particle");
+		return;
+	}
+
+	it->second.modelType_ = modelType;
+}
+
+
+ParticleModelType ParticleManager::GetModelType(const std::string& name)
+{
+	auto it = particleGroups.find(name);
+	assert(it != particleGroups.end() && "Particle group not found");
+	return it->second.modelType_;
 }
 
 void ParticleManager::RebuildPso()
@@ -459,8 +499,8 @@ void ParticleManager::CreateGraphicsPipeline(const DxcCompiler& dxcCompiler)
 
 	// RasterizerStateの設定
 	D3D12_RASTERIZER_DESC rasterizerDesc{};
-	// 裏面(時計回り)を表示しない
-	rasterizerDesc.CullMode = D3D12_CULL_MODE_BACK;
+	// リングと円筒を両面から描画する
+	rasterizerDesc.CullMode = D3D12_CULL_MODE_NONE;
 	// 三角形の中を塗りつぶす
 	rasterizerDesc.FillMode = D3D12_FILL_MODE_SOLID;
 
@@ -533,6 +573,136 @@ void ParticleManager::CreatePlaneModel()
 	Logger::Write("Particle Plane Model Generated");
 }
 
+void ParticleManager::CreateRingModel()
+{
+	const uint32_t kRingDivide = 32;
+	const float kOuterRadius = 1.0f;
+	const float kInnerRadius = 0.2f;
+	const float radianPerDivide = 2.0f * std::numbers::pi_v<float> / float(kRingDivide);
+
+	std::vector<VertexData> vertices(kRingDivide * 4);
+	std::vector<uint32_t> indices(kRingDivide * 6);
+
+	for (uint32_t index = 0; index < kRingDivide; ++index) {
+		float sin = std::sin(index * radianPerDivide);
+		float cos = std::cos(index * radianPerDivide);
+		float sinNext = std::sin((index + 1) * radianPerDivide);
+		float cosNext = std::cos((index + 1) * radianPerDivide);
+		float u = float(index) / float(kRingDivide);
+		float uNext = float(index + 1) / float(kRingDivide);
+
+		uint32_t vIdx = index * 4;
+		// positionとuv。
+		vertices[vIdx] = { {-sin * kOuterRadius, cos * kOuterRadius, 0.0f, 1.0f}, {u, 0.0f} };
+		vertices[vIdx + 1] = { {-sinNext * kOuterRadius, cosNext * kOuterRadius, 0.0f, 1.0f}, {uNext, 0.0f} };
+		vertices[vIdx + 2] = { {-sin * kInnerRadius, cos * kInnerRadius, 0.0f, 1.0f}, {u, 1.0f} };
+		vertices[vIdx + 3] = { {-sinNext * kInnerRadius, cosNext * kInnerRadius, 0.0f, 1.0f}, {uNext, 1.0f} };
+
+		uint32_t iIdx = index * 6;
+		indices[iIdx] = vIdx;
+		indices[iIdx + 1] = vIdx + 1;
+		indices[iIdx + 2] = vIdx + 2;
+		indices[iIdx + 3] = vIdx + 1;
+		indices[iIdx + 4] = vIdx + 3;
+		indices[iIdx + 5] = vIdx + 2;
+	}
+
+	size_t vertexBufferSize = sizeof(VertexData) * vertices.size();
+
+	vertexBufferRing_ = CreateBufferResource(Graphics::GetDevice(), vertexBufferSize);
+
+	// 書き込み
+	VertexData* vbPtr = nullptr;
+	vertexBufferRing_->Map(0, nullptr, reinterpret_cast<void**>(&vbPtr));
+	memcpy(vbPtr, vertices.data(), vertexBufferSize);
+	vertexBufferRing_->Unmap(0, nullptr);
+
+	vbViewRing_.BufferLocation = vertexBufferRing_->GetGPUVirtualAddress();
+	vbViewRing_.SizeInBytes = (UINT)vertexBufferSize;
+	vbViewRing_.StrideInBytes = sizeof(VertexData);
+
+	// インデックスバッファ生成
+	size_t indexBufferSize = sizeof(uint32_t) * indices.size();
+
+	indexBufferRing_ = CreateBufferResource(Graphics::GetDevice(), indexBufferSize);
+
+	uint32_t* ibPtr = nullptr;
+	indexBufferRing_->Map(0, nullptr, reinterpret_cast<void**>(&ibPtr));
+	memcpy(ibPtr, indices.data(), indexBufferSize);
+	indexBufferRing_->Unmap(0, nullptr);
+
+	ibViewRing_.BufferLocation = indexBufferRing_->GetGPUVirtualAddress();
+	ibViewRing_.SizeInBytes = (UINT)indexBufferSize;
+	ibViewRing_.Format = DXGI_FORMAT_R32_UINT;
+}
+
+void ParticleManager::CreateCylinderModel()
+{
+	const uint32_t kCylinderDivide = 32;
+	const float kTopRadius = 1.0f;
+	const float kBottomRadius = 1.0f;
+	const float kHeight = 3.0f;
+	const float halfHeight = kHeight * 0.5f;
+	const float radiusPerDivide = 2.0f * std::numbers::pi_v<float> / float(kCylinderDivide);
+
+	std::vector<VertexData> vertices(kCylinderDivide * 4);
+	std::vector<uint32_t> indices(kCylinderDivide * 6);
+
+	for (uint32_t index = 0; index < kCylinderDivide; ++index) {
+		float sin = std::sin(index * radiusPerDivide);
+		float cos = std::cos(index * radiusPerDivide);
+		float sinNext = std::sin((index + 1) * radiusPerDivide);
+		float cosNext = std::cos((index + 1) * radiusPerDivide);
+		float u = float(index) / float(kCylinderDivide);
+		float uNext = float(index + 1) / float(kCylinderDivide);
+
+		uint32_t vIdx = index * 4;
+		// position texcord normal
+		vertices[vIdx] = { {-sin * kTopRadius, halfHeight, cos * kTopRadius, 1.0f}, {u, 1.0f}, {-sin, 0.0f, cos } };
+		vertices[vIdx + 1] = { {-sinNext * kTopRadius, halfHeight, cosNext * kTopRadius, 1.0f}, {uNext, 1.0f}, {-sinNext, 0.0f, cosNext } };
+		vertices[vIdx + 2] = { {-sin * kBottomRadius, -halfHeight, cos * kBottomRadius, 1.0f}, {u, 0.0f}, {-sin, 0.0f, cos } };
+		vertices[vIdx + 3] = { {-sinNext * kBottomRadius, -halfHeight, cosNext * kBottomRadius, 1.0f}, {uNext, 0.0f}, {-sinNext, 0.0f, cosNext } };
+
+		uint32_t iIdx = index * 6;
+		indices[iIdx] = vIdx;
+		indices[iIdx + 1] = vIdx + 1;
+		indices[iIdx + 2] = vIdx + 2;
+
+		indices[iIdx + 3] = vIdx + 1;
+		indices[iIdx + 4] = vIdx + 3;
+		indices[iIdx + 5] = vIdx + 2;
+	}
+
+	size_t vertexBufferSize = sizeof(VertexData) * vertices.size();
+
+	vertexBufferCylinder_ = CreateBufferResource(Graphics::GetDevice(), vertexBufferSize);
+
+	// 書き込み
+	VertexData* vbPtr = nullptr;
+	vertexBufferCylinder_->Map(0, nullptr, reinterpret_cast<void**>(&vbPtr));
+	memcpy(vbPtr, vertices.data(), vertexBufferSize);
+	vertexBufferCylinder_->Unmap(0, nullptr);
+
+	vbViewCylinder_.BufferLocation = vertexBufferCylinder_->GetGPUVirtualAddress();
+	vbViewCylinder_.SizeInBytes = (UINT)vertexBufferSize;
+	vbViewCylinder_.StrideInBytes = sizeof(VertexData);
+
+	// インデックスバッファ生成
+	size_t indexBufferSize = sizeof(uint32_t) * indices.size();
+
+	indexBufferCylinder_ = CreateBufferResource(Graphics::GetDevice(), indexBufferSize);
+
+	uint32_t* ibPtr = nullptr;
+	indexBufferCylinder_->Map(0, nullptr, reinterpret_cast<void**>(&ibPtr));
+	memcpy(ibPtr, indices.data(), indexBufferSize);
+	indexBufferCylinder_->Unmap(0, nullptr);
+
+	ibViewCylinder_.BufferLocation = indexBufferCylinder_->GetGPUVirtualAddress();
+	ibViewCylinder_.SizeInBytes = (UINT)indexBufferSize;
+	ibViewCylinder_.Format = DXGI_FORMAT_R32_UINT;
+}
+
+
 void ParticleManager::DrawParticleGroupImGui(const std::string& name) {
 #ifdef USE_IMGUI
 	auto& group = ParticleManager::GetInstance()->GetGroup(name);
@@ -546,6 +716,12 @@ void ParticleManager::DrawParticleGroupImGui(const std::string& name) {
 	}
 
 	ImGui::Checkbox("Billboard", &group.useBillboard_);
+
+	int modelType = static_cast<int>(group.modelType_);
+	const char* modelTypes[] = { "Plane", "Ring", "Cylinder" };
+	if (ImGui::Combo("ParticleModelType", &modelType, modelTypes, IM_ARRAYSIZE(modelTypes))) {
+		SetModelType(name, static_cast<ParticleModelType>(modelType));
+	}
 #endif
 }
 
@@ -569,7 +745,8 @@ json ParticleManager::SaveToJson(const std::string& name) const {
 
 	return json{
 		{"blendMode", it->second.blendMode_},
-		{"billboard", it->second.useBillboard_}
+		{"billboard", it->second.useBillboard_},
+		{"modelType", it->second.modelType_}
 	};
 }
 
@@ -583,5 +760,13 @@ void ParticleManager::LoadFromJson(const json& j, const std::string& name) {
 
 	if (j.contains("billboard")) {
 		it->second.useBillboard_ = static_cast<bool>(j.value("billboard", it->second.useBillboard_));
+	}
+
+	if (j.contains("modelType")) {
+		const int modelType = j.at("modelType").get<int>();
+		if (modelType >= static_cast<int>(ParticleModelType::Plane) &&
+			modelType <= static_cast<int>(ParticleModelType::Cylinder)) {
+			SetModelType(name, static_cast<ParticleModelType>(modelType));
+		}
 	}
 }

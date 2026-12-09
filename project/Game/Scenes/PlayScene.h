@@ -67,10 +67,12 @@ private:
 	uint32_t texReticle_;
 	uint32_t texUiPlayOperate_;
 	uint32_t texUiController_;
+	uint32_t texUiEkey_;
 
 	// スプライト
 	std::unique_ptr<Sprite> sprUiPlayOperate_;
 	std::unique_ptr<Sprite> sprUiConroller_;
+	std::unique_ptr<Sprite> sprUiEkey_;
 
 	// モデル
 	std::unique_ptr<Entity3D> modelSkydome_;

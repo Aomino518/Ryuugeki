@@ -264,6 +264,7 @@
     <ClCompile Include="Game\System\GroundScrollSystem.cpp" />
     <ClCompile Include="Game\Buildings.cpp" />
     <ClCompile Include="Game\Utilities\CommonFunction.cpp" />
+    <ClCompile Include="Game\Effects\RollEffect.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="SeekerEngine\2D\AccelerationField2D.h">
@@ -523,6 +524,7 @@
     <ClInclude Include="Game\System\GroundScrollSystem.h" />
     <ClInclude Include="Game\Buildings.h" />
     <ClInclude Include="Game\Utilities\CommonFunction.h" />
+    <ClInclude Include="Game\Effects\RollEffect.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include="resources\hlsl\DebugShape3D.hlsli">
